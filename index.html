@@ -13,7 +13,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#2541B2;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.hero{position:relative;width:100%;max-width:1200px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.hero{position:relative;width:100%;max-width:min(1200px,105vh);margin:0 auto;aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
 .ht{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:Anton,Impact,sans-serif;font-size:17cqw;line-height:.8;white-space:nowrap;color:#fff}
 .ht i{font-style:normal;color:#E10600}
 .fig{position:absolute;top:16%;height:76%;left:47%}
@@ -44,27 +45,22 @@ button:disabled{opacity:.4}
 </style>
 </head>
 <body>
+<div class="page">
 <header class="hero" aria-label="Join the club">
   <div class="ht" aria-hidden="true">JOIN THE CLUB<i>.</i></div>
   <div class="hb">CEVOSPORTS</div>
-  <div class="htag">FOUNDING 100</div>
 </header>
 <div class="wrap">
   <div class="mid">
     <form id="f" novalidate>
       <h1 class="sr" style="position:absolute;left:-9999px">Join the club</h1>
-      <div class="sp"><b id="left">63</b> of 100 founding spots left</div>
+      <div class="sp">Founding 100 · <b id="left">63</b> left</div>
       <div class="meter"><i id="bar" style="width:37%"></i></div>
-      <ul class="perks">
-        <li>Your own member number, #001–#100, for life</li>
-        <li>First access to Drop 001 · 23 July 2027</li>
-        <li>Drops are for members only</li>
-      </ul>
       <input type="email" id="email" placeholder="Email" autocomplete="email" inputmode="email" required>
       <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <button id="go" type="submit">JOIN THE CLUB</button>
       <div class="err" id="err"></div>
-      <div class="small">You'll get emails from Cevosports. Unsubscribe anytime. <a href="/privacy" style="color:rgba(255,255,255,.75)">Privacy</a></div>
+      <div class="small">Unsubscribe anytime · <a href="/privacy" style="color:rgba(255,255,255,.75)">Privacy</a></div>
     </form>
     <div id="done">
       <div class="k" id="k">YOU'RE MEMBER</div>
@@ -74,7 +70,7 @@ button:disabled{opacity:.4}
       <div class="s" id="mail" style="margin-top:28px;font-size:13px;color:rgba(255,255,255,.75)">Check your inbox. Your welcome email is on its way.</div>
     </div>
   </div>
-  <div class="foot">PURSUIT OF GREATNESS</div>
+</div>
 </div>
 <script>
 // Update TAKEN every Sunday with the real number of members.
