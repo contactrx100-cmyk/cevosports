@@ -13,13 +13,13 @@
 html,body{background:#FFFFFF;color:#0B0B0C;font:400 16px/1.4 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .top{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 24px 20px;font-size:14px}
 .top b{font-weight:400;letter-spacing:.02em}.top span{color:#2541B2}
-.stage{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:16/9;background:#2541B2;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:16/9;background:#2541B2;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:inline-size}
 .stage svg{height:66%;width:auto;margin-bottom:4%}
 .stage .cap{position:absolute;left:24px;bottom:20px;font-size:13px;color:#fff}
 .wrap{max-width:1200px;margin:0 auto;padding:40px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
-@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}}
-h1{font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.035em}
-h1 i{font-style:normal;color:#2541B2}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+h1{font-weight:400;font-size:min(13cqw,150px);line-height:1;letter-spacing:-.04em;color:#fff}
+h1 i{font-style:normal;color:#0B0B0C}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;border-top:1px solid #0B0B0C;padding-top:16px}
 .specs b{display:block;font-weight:400;font-size:28px;letter-spacing:-.02em}.specs small{font-size:13px;color:#555}
 .meter{height:2px;background:#e3e3e3;margin-bottom:28px}.meter i{display:block;height:100%;background:#2541B2}
@@ -35,14 +35,13 @@ button:disabled{opacity:.4}
 </head>
 <body>
 <header class="top"><b>Cevosports</b><span>Founding 100</span></header>
-<div class="stage" aria-hidden="true">
-<svg viewBox="0 0 100 90"><path d="M30 6 L12 14 L2 34 L16 40 L20 32 L20 86 L80 86 L80 32 L84 40 L98 34 L88 14 L70 6 Q50 18 30 6Z" fill="#0B0B0C"/><text x="50" y="44" text-anchor="middle" font-size="10" fill="#fff" font-family="Archivo,sans-serif" letter-spacing="-.3">cevo<tspan fill="#fff">.</tspan></text></svg>
+<div class="stage">
+<h1>Join the club<i>.</i></h1>
 <div class="cap">Drop 001 · 23 July 2027</div>
 </div>
 <main class="wrap">
   <div>
-    <h1>Join the club<i>.</i></h1>
-    <div class="specs"><div><b id="left">63</b><small>Spots left</small></div><div><b>100</b><small>Founding numbers</small></div><div><b>001</b><small>First drop</small></div></div>
+    <div class="specs" style="margin-top:0"><div><b id="left">63</b><small>Spots left</small></div><div><b>100</b><small>Founding numbers</small></div><div><b>001</b><small>First drop</small></div></div>
   </div>
   <div>
     <form id="f" novalidate>
