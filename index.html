@@ -16,7 +16,11 @@ html,body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,s
 .wrap{min-height:100vh;min-height:100dvh;max-width:440px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 28px 40px;display:flex;flex-direction:column}
 .brand{font-size:12px;font-weight:700;letter-spacing:.42em}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0}
-h1{font-size:52px;line-height:.95;font-weight:900;letter-spacing:-.03em;margin-bottom:40px}
+h1{font-size:52px;line-height:.95;font-weight:900;letter-spacing:-.03em;margin-bottom:28px}
+.fk{font-size:12px;font-weight:900;letter-spacing:.3em;color:#9DB2EC;margin-bottom:14px}
+.sp{font-size:15px;color:#8a8a8a}.sp b{color:#fff;font-weight:900;font-size:20px}
+.meter{height:4px;background:#222;margin:12px 0 22px}.meter i{display:block;height:100%;background:#3557B0}
+.perks{list-style:none;margin-bottom:30px}.perks li{font-size:14px;color:#bbb;padding:7px 0;border-top:1px solid #1a1a1a}.perks li:last-child{border-bottom:1px solid #1a1a1a}
 input{width:100%;background:transparent;border:0;border-bottom:1px solid #333;color:#fff;font:inherit;font-size:18px;padding:14px 0;outline:none;border-radius:0}
 input::placeholder{color:#555}
 input:focus{border-bottom-color:#fff}
@@ -37,7 +41,15 @@ button:disabled{opacity:.4}
   <div class="brand">CEVOSPORTS</div>
   <div class="mid">
     <form id="f" novalidate>
+      <div class="fk">FOUNDING 100</div>
       <h1>JOIN<br>THE CLUB.</h1>
+      <div class="sp"><b id="left">63</b> of 100 founding spots left</div>
+      <div class="meter"><i id="bar" style="width:37%"></i></div>
+      <ul class="perks">
+        <li>Your own member number, #001–#100, for life</li>
+        <li>First access to Drop 001 · 23 July 2027</li>
+        <li>Drops are for members only</li>
+      </ul>
       <input type="email" id="email" placeholder="Email" autocomplete="email" inputmode="email" required>
       <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <button id="go" type="submit">JOIN THE CLUB</button>
@@ -55,6 +67,9 @@ button:disabled{opacity:.4}
   <div class="foot">PURSUIT OF GREATNESS</div>
 </div>
 <script>
+// Update TAKEN every Sunday with the real number of members.
+var TAKEN = 37;
+(function(){var l=Math.max(0,100-TAKEN);document.getElementById('left').textContent=l;document.getElementById('bar').style.width=Math.min(100,TAKEN)+'%';})();
 var API = 'https://script.google.com/macros/s/AKfycbxMQEfqvAUdDhcBYq2XZXuCiNClxlY61XqAvPqdJy-t6njiA5pB15nf94_tN4kYCh9kgw/exec';
 var f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err');
 var loaded = Date.now();
@@ -78,6 +93,7 @@ f.addEventListener('submit', function (e) {
     .then(function (d) {
       if (!d.ok) throw new Error(d.error || 'x');
       document.getElementById('n').textContent = '#' + String(d.num).padStart(3, '0');
+      if (!d.again && d.num <= 100) document.getElementById('k').textContent = 'FOUNDING MEMBER';
       if (d.again) { document.getElementById('k').textContent = "YOU'RE ALREADY MEMBER"; document.getElementById('mail').style.display = 'none'; }
       f.style.display = 'none';
       document.getElementById('done').style.display = 'block';
