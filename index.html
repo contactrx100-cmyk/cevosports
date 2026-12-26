@@ -8,17 +8,19 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" href="/fonts/inter-tight-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-900-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000;color:#fff;font:500 16px/1.4 'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .page{min-height:100svh;max-width:1200px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:64px}
 .logo{height:24px;width:auto;display:block}
-h1{font-weight:900;font-size:clamp(56px,11vw,150px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
-h1 i{font-style:normal;color:#4F6FE8}
+h1{font-weight:900;font-style:italic;font-size:clamp(60px,12vw,164px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase;padding-left:.02em;-webkit-text-stroke:.018em #fff;paint-order:stroke fill}
+h1 i{font-style:italic;color:#4F6FE8;-webkit-text-stroke-color:#4F6FE8}
+.gold{color:#D4AF37}
 .sub{margin-top:20px;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
 .sub b{color:#fff;font-weight:800}
 form{margin-top:40px;display:flex;flex-wrap:wrap;gap:0;max-width:560px}
@@ -39,7 +41,7 @@ button:disabled{opacity:.4}
 <header><a href="/" aria-label="Cevosports"><svg class="logo" viewBox="38 -1132 5170 1156" role="img" aria-label="cevo."><path d="M616 20Q434 20 304.5 -52.5Q175 -125 106.5 -254.5Q38 -384 38 -556Q38 -728 106.5 -857.5Q175 -987 304.5 -1059.5Q434 -1132 616 -1132Q781 -1132 901.0 -1072.5Q1021 -1013 1087.0 -905.5Q1153 -798 1154 -652H782Q777 -711 756.0 -751.0Q735 -791 701.0 -811.5Q667 -832 622 -832Q569 -832 530.0 -802.0Q491 -772 469.5 -711.0Q448 -650 448 -558Q448 -467 469.5 -405.0Q491 -343 530.0 -311.5Q569 -280 622 -280Q688 -280 731.5 -329.0Q775 -378 782 -466H1154Q1152 -318 1086.5 -208.5Q1021 -99 901.5 -39.5Q782 20 616 20Z" fill="#fff"/><path d="M1763.04 20Q1584.04 20 1454.54 -48.5Q1325.04 -117 1256.04 -246.0Q1187.04 -375 1187.04 -556Q1187.04 -729 1256.54 -858.5Q1326.04 -988 1453.04 -1060.0Q1580.04 -1132 1753.04 -1132Q1880.04 -1132 1982.54 -1092.5Q2085.04 -1053 2158.04 -978.5Q2231.04 -904 2270.04 -798.0Q2309.04 -692 2309.04 -558V-466H1311.04V-686H2121.04L1933.04 -640Q1933.04 -708 1913.04 -754.5Q1893.04 -801 1854.04 -825.5Q1815.04 -850 1757.04 -850Q1699.04 -850 1660.04 -825.5Q1621.04 -801 1601.04 -754.5Q1581.04 -708 1581.04 -640V-480Q1581.04 -414 1604.54 -365.0Q1628.04 -316 1671.04 -289.0Q1714.04 -262 1771.04 -262Q1812.04 -262 1845.54 -273.5Q1879.04 -285 1903.04 -307.0Q1927.04 -329 1939.04 -360H2305.04Q2286.04 -244 2216.54 -158.5Q2147.04 -73 2032.54 -26.5Q1918.04 20 1763.04 20Z" fill="#fff"/><path d="M3506.08 -1118 3130.08 0H2664.08L2290.08 -1118H2712.08L2898.08 -378H2910.08L3090.08 -1118Z" fill="#fff"/><path d="M4069.12 20Q3887.12 20 3757.62 -52.5Q3628.12 -125 3559.62 -254.5Q3491.12 -384 3491.12 -556Q3491.12 -728 3559.62 -857.5Q3628.12 -987 3757.62 -1059.5Q3887.12 -1132 4069.12 -1132Q4251.12 -1132 4380.62 -1059.5Q4510.12 -987 4578.62 -857.5Q4647.12 -728 4647.12 -556Q4647.12 -384 4578.62 -254.5Q4510.12 -125 4380.62 -52.5Q4251.12 20 4069.12 20ZM4071.12 -280Q4123.12 -280 4160.12 -313.0Q4197.12 -346 4217.12 -408.5Q4237.12 -471 4237.12 -558Q4237.12 -646 4217.12 -707.0Q4197.12 -768 4160.12 -800.0Q4123.12 -832 4071.12 -832Q4018.12 -832 3979.62 -800.0Q3941.12 -768 3921.12 -707.0Q3901.12 -646 3901.12 -558Q3901.12 -471 3921.12 -408.5Q3941.12 -346 3979.62 -313.0Q4018.12 -280 4071.12 -280Z" fill="#fff"/><path d="M5002.16 24Q4914.16 24 4855.16 -34.0Q4796.16 -92 4796.16 -179Q4796.16 -266 4855.16 -324.0Q4914.16 -382 5002.16 -382Q5090.16 -382 5149.16 -324.0Q5208.16 -266 5208.16 -179Q5208.16 -92 5149.16 -34.0Q5090.16 24 5002.16 24Z" fill="#4F6FE8"/></svg></a></header>
 <main>
   <h1>Join the<br>club<i>.</i></h1>
-  <p class="sub"><b id="left">63</b> of 100 Gold spots left<span id="bar" hidden></span></p>
+  <p class="sub"><b id="left">63</b> of 100 <span class="gold">Gold</span> spots left<span id="bar" hidden></span></p>
   <form id="f" novalidate>
     <input type="email" id="email" placeholder="Email" autocomplete="email" inputmode="email" required aria-label="Email">
     <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
