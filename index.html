@@ -33,6 +33,10 @@ button:disabled{opacity:.4}
 .small{font-size:12px;color:#666}.small a{color:#666}
 #done{display:none;margin-top:40px}.k{font-size:12px;color:#4F6FE8;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.n{font-weight:900;font-size:clamp(72px,12vw,128px);letter-spacing:-.05em;line-height:1;margin:8px 0 12px;font-variant-numeric:tabular-nums}
 .t{font-size:20px;font-weight:800}.s{font-size:14px;color:#8a8a8a;margin-top:4px}
+.cd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.cdl{flex-basis:100%;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
+.cd b{font-weight:900;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd small{font-weight:800;font-size:12px;color:#8a8a8a;margin-left:2px;text-transform:uppercase}
 @media(max-width:600px){button{width:100%;justify-content:space-between;margin-top:16px}}
 </style>
 </head>
@@ -55,11 +59,23 @@ button:disabled{opacity:.4}
     <div class="s" id="mail">Check your inbox.</div>
   </div>
 </main>
-<footer class="small">Drop 001 · 23.07.2027 · <a href="/privacy">Privacy</a></footer>
+<footer>
+  <div class="cd" aria-label="Countdown to Drop 001, 23 July 2027">
+    <span class="cdl">Drop 001</span>
+    <span><b id="cd-d">000</b><small>d</small></span><span><b id="cd-h">00</b><small>h</small></span><span><b id="cd-m">00</b><small>m</small></span><span><b id="cd-s">00</b><small>s</small></span>
+  </div>
+  <div class="small">23.07.2027 · <a href="/privacy">Privacy</a></div>
+</footer>
 </div>
 <script>
 // Update TAKEN every Sunday with the real number of members.
 var TAKEN = 37;
+// Countdown to Drop 001: 23 July 2027, 00:00 Oslo time (CEST, UTC+2).
+(function(){var T=Date.UTC(2027,6,22,22,0,0),p=function(n,l){n=String(n);while(n.length<l)n='0'+n;return n};
+function tick(){var x=Math.max(0,T-Date.now()),s=Math.floor(x/1000);
+document.getElementById('cd-d').textContent=p(Math.floor(s/86400),3);document.getElementById('cd-h').textContent=p(Math.floor(s%86400/3600),2);
+document.getElementById('cd-m').textContent=p(Math.floor(s%3600/60),2);document.getElementById('cd-s').textContent=p(s%60,2);}
+tick();setInterval(tick,1000);})();
 (function(){var l=Math.max(0,100-TAKEN);document.getElementById('left').textContent=l;document.getElementById('bar').style.width=Math.min(100,TAKEN)+'%';})();
 var API = 'https://script.google.com/macros/s/AKfycbxMQEfqvAUdDhcBYq2XZXuCiNClxlY61XqAvPqdJy-t6njiA5pB15nf94_tN4kYCh9kgw/exec';
 var f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err');
