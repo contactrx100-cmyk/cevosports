@@ -121,7 +121,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <ol class="next" id="next"></ol>
 <p id="follow" class="mute">When you have paid, you can follow your jersey here, from production to your door.</p>
 <h3 id="mh">Manage your reservation</h3>
-<div class="row" id="acts"><button class="go" id="main"></button><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Change jersey</button><button class="stop" id="cancel">Cancel reservation</button><button class="alt" id="again">Start over</button></div></div>
+<div class="row" id="acts"><button class="go" id="main"></button><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Change jersey</button><button class="stop" id="cancel">Cancel reservation</button></div></div>
 </section>
 </main></div>
 <footer>
@@ -216,7 +216,7 @@ function draw(){
   if(s.mode)$('e4')?$('e4').after($('jh'),$('next'),$('follow')):$('dt').after($('jh'),$('next'));else $('choose').append($('jh'),$('next'));
   pre&&P===1?$('mh').after($('acts')):$('dt').after($('acts'));
   $('jh').hidden=!plan.length;$('jh').textContent=!s.mode||st==='saved'?'How it works':buy?'Your order':'Your reservation';$('mh').hidden=!(pre&&P===1);$('edit').lastChild.textContent=pre?'Edit jersey':'Change jersey';
-  $('follow').hidden=!pre;$('main').hidden=!(club||ORDERS&&st==='saved'&&P<3||st==='shipped'&&s.track);$('again').hidden=buy;$('main').textContent=st==='shipped'?'Track my jersey':club?'Customize my jersey':pre?'Pay now':open?'Order now':'Reserve my jersey';
+  $('follow').hidden=!pre;$('main').hidden=!(club||ORDERS&&st==='saved'&&P<3||st==='shipped'&&s.track);$('main').textContent=st==='shipped'?'Track my jersey':club?'Customize my jersey':pre?'Pay now':open?'Order now':'Reserve my jersey';
   $('edit').hidden=club||locked();$('cancel').hidden=!(pre&&P===1);
   $('res').hidden=!ORDERS||P===3;$('save').className=ORDERS?'go line':'go';$('save').textContent=ORDERS?'Save for later':'Save my jersey';$('res').textContent=pre?'Update reservation':open?'Order now':'Reserve my jersey';$('save').hidden=pre;
   if(s.joined)keep();
@@ -274,6 +274,7 @@ $('f').onsubmit=async e=>{e.preventDefault();
     }catch(err){say('Something went wrong. Try again.');return}
     finally{btn.disabled=false;btn.textContent='Join'}
   }
+  if(s.key&&email!==s.email)Object.assign(s,{key:'',status:'',order:'',track:'',delivery:'',no:'',size:'',col:'home'}); // someone else on the same device
   s.email=email;s.joined=true;$('email').value=email;to('make')};
 all('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='club'?finish('club'):to(b.dataset.go));
 // Changing step 1 means it has to be checked again with Join before step 2 and 3 open.
@@ -284,7 +285,6 @@ $('bk').onclick=()=>{s.side='back';draw()};$('fr').onclick=()=>{s.side='front';d
 $('rev').onclick=review;$('ok').onchange=draw;$('res').onclick=()=>send('reserved');$('save').onclick=()=>send('saved');
 $('main').onclick=()=>s.mode==='shipped'?location.assign(s.track):s.mode==='club'?to('make'):to('last');
 $('cancel').onclick=()=>send('cancelled');
-$('again').onclick=()=>{s=blank();try{localStorage.removeItem('cevo-member')}catch(e){}$('email').value='';draw();scrollTo(0,0)};
 const left=n=>{if(n<100)$('left').textContent=100-n;else $('lead').textContent='Become a member.'};left(TAKEN);
 Object.assign(s,kept());draw();
 fetch(API).then(r=>r.json()).then(d=>{if(d.count>0)left(d.count);if(d.jerseys)ORDERS=API}).catch(()=>{}).then(()=>{if(!ORDERS&&new URLSearchParams(location.search).get('k'))ORDERS=API;draw();open_()});
