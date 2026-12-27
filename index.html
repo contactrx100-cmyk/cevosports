@@ -72,11 +72,11 @@ h1{font-size:clamp(64px,12vw,164px)}
 <main>
 <section data-s="join">
 <style>
-.mail{display:flex;flex-wrap:wrap;gap:12px}.mail input{flex:1 1 220px;background:none;border:0;border-bottom:2px solid #666;font-size:19px;padding:12px 0;border-radius:0}.mail .wide{flex-basis:100%}.mail input::placeholder{color:#8d8d8d}
+.mail{display:flex;flex-wrap:wrap;gap:12px}.mail input{flex:1 1 220px;background:none;border:0;border-bottom:2px solid #666;font-size:19px;padding:12px 0;border-radius:0}.mail .wide{flex-basis:100%}.mail input::placeholder{color:#8d8d8d}.mail input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99px #000 inset;caret-color:#fff}
 </style>
 <h1>Join the club<span class="dot">.</span></h1>
 <p style="font-size:19px"><strong id="lead">Become one of the first 100 members. <span style="color:#FF6A00;font-weight:900"><span id="left">61</span> left.</span></strong></p>
-<form class="mail" id="f" novalidate><input id="email" class="wide" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div><input id="nick" type="text" maxlength="16" placeholder="Nickname (optional)" autocomplete="nickname" aria-label="Nickname, optional"><button class="go" id="jb">Join</button></form>
+<form class="mail" id="f" novalidate><input id="email" name="email" class="wide" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Email" autocomplete="email" aria-label="Email"><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="hp" name="hp" tabindex="-1" autocomplete="off"></label></div><input id="nick" name="nickname" type="text" maxlength="16" placeholder="Nickname (optional)" autocomplete="nickname" aria-label="Nickname, optional"><button class="go" id="jb">Join</button></form>
 <p class="err" id="e1" role="alert"></p>
 <p class="slogan">pursuit of <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62.1 1.5L68.0 34.9L99.9 46.5L69.9 62.5L68.7 96.4L44.3 72.8L11.7 82.1L26.6 51.6L7.6 23.5L41.2 28.2Z" fill="#4F6FE8"/></svg> greatness</p>
 <p class="by">- cevosports</p>
@@ -233,7 +233,7 @@ let from=null;
 $('wrap').addEventListener('touchstart',e=>{const t=e.touches[0];from=e.touches.length===1&&!e.target.closest('input')&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY]:null},{passive:true});
 $('wrap').addEventListener('touchend',e=>{if(!from)return;const t=e.changedTouches[0],x=t.clientX-from[0],y=t.clientY-from[1];from=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))go(STEPS.indexOf(s.step)+(x<0?1:-1))},{passive:true});
 const finish=m=>{s.back=false;s.dirty=false;if(['saved','reserved','paid'].includes(m))s.status=m;if(m==='cancelled')s.status='saved';to('last',m)};
-// Joining uses the real waitlist. The nickname is only kept in the visitor's own browser.
+// Joining uses the real waitlist. The nickname goes with it, for the welcome email.
 $('f').onsubmit=async e=>{e.preventDefault();
   const email=$('email').value.trim(),btn=$('jb'),say=t=>$('e1').textContent=t;
   if(btn.disabled)return;
@@ -244,8 +244,8 @@ $('f').onsubmit=async e=>{e.preventDefault();
     btn.disabled=true;btn.textContent='Joining…';
     try{
       // Spam trap: bots fill the hidden field or submit instantly. Show success, save nothing.
-      if($('website').value||Date.now()-loaded<2000){await new Promise(f=>setTimeout(f,800));s.num=0;s.again=false}
-      else{const d=await(await fetch(API,{method:'POST',body:JSON.stringify({email,t:Date.now()-loaded,hp:''})})).json();if(!d.ok)throw new Error(d.error||'x');s.num=Number(d.num)||0;s.again=!!d.again}
+      if($('hp').value||Date.now()-loaded<2000){await new Promise(f=>setTimeout(f,800));s.num=0;s.again=false}
+      else{const d=await(await fetch(API,{method:'POST',body:JSON.stringify({email,nick:s.nick,t:Date.now()-loaded,hp:''})})).json();if(!d.ok)throw new Error(d.error||'x');s.num=Number(d.num)||0;s.again=!!d.again}
     }catch(err){say('Something went wrong. Try again.');return}
     finally{btn.disabled=false;btn.textContent='Join'}
   }
