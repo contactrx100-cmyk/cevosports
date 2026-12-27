@@ -5,62 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cevosports – Privacy</title>
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-900-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+:root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{min-height:100vh;min-height:100dvh;max-width:560px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 28px 40px;display:flex;flex-direction:column}
-.brand{font-size:12px;font-weight:700;letter-spacing:.42em;color:#fff;text-decoration:none}
-.mid{flex:1;padding:56px 0 48px}
-h1{font-size:44px;line-height:.95;font-weight:900;letter-spacing:-.03em;margin-bottom:12px}
-.date{font-size:13px;color:#8a8a8a;margin-bottom:40px}
-h2{font-size:13px;font-weight:700;letter-spacing:.2em;margin:32px 0 10px}
-p,li{font-size:15px;line-height:1.6;color:#d0d0d0}
-ul{padding-left:18px}
-li{margin-bottom:4px}
-a{color:#fff}
-.foot{font-size:11px;color:#555;letter-spacing:.3em}
+body{background:#000;color:#fff;font:500 18px/1.55 'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.logo{height:24px;display:block}.home{display:inline-block;padding:10px 0}
+h1{font-weight:900;font-size:clamp(48px,8vw,68px);line-height:1;letter-spacing:-.03em;margin-top:52px}
+.sub{margin:12px 0 40px}
+section{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 32px;border-top:1px solid #fff;padding:26px 0 34px}
+h2{font-weight:900;font-size:20px;line-height:28px;letter-spacing:-.01em}
+p+p{margin-top:12px}b{font-weight:800}
+mark{background:#2541B2;color:#fff;font-weight:800;padding:3px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a{color:#fff;text-underline-offset:4px}:focus-visible{outline:3px solid #4F6FE8;outline-offset:3px}
+.date{border-top:1px solid #fff;padding-top:22px;color:#a3a3a3;font-size:15px}
+@media(max-width:640px){section{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="brand" href="/">CEVOSPORTS</a>
-  <div class="mid">
-    <h1>PRIVACY.</h1>
-    <div class="date">Last updated 27 December 2026</div>
-
-    <h2>WHO WE ARE</h2>
-    <p>Cevosports, Norway, is the data controller for this waitlist. Contact: <a href="mailto:hello@cevosports.com">hello@cevosports.com</a>.</p>
-
-    <h2>WHAT WE COLLECT</h2>
-    <ul>
-      <li>Your email address and when you joined.</li>
-      <li>If you choose to add one: your nickname. We use it to personalize your experience. You can ask us to remove it at any time.</li>
-      <li>If you choose to tell us: what you're pursuing and your story.</li>
-      <li>If you unsubscribe: the time you did it, so we never email you again.</li>
-    </ul>
-
-    <h2>WHY, AND ON WHAT BASIS</h2>
-    <p>To give you your member number and send you emails about Cevosports: the welcome email, updates and early access when we launch. The legal basis is your consent (GDPR art. 6(1)(a)), which you give when you join. Joining is voluntary, but without an email address we can't add you to the waitlist. We never sell your data, share it for marketing or use it for ads, and we make no automated decisions about you.</p>
-
-    <h2>YOUR DATA IS SAFE</h2>
-    <p>Your email is stored securely with Google, the same protection behind Gmail. Only Cevosports has access.</p>
-    <p style="margin-top:12px">We use a few trusted providers to run the waitlist. They only process data on our behalf:</p>
-    <ul style="margin-top:8px">
-      <li>Google (Gmail, Google Sheets and Google Fonts): stores the list and sends the emails.</li>
-      <li>GitHub and Cloudflare: host the website and domain. Like any website, they may log basic technical data such as your IP address to keep the site running and secure.</li>
-    </ul>
-    <p style="margin-top:12px">These providers may process data in the USA. The transfer is protected by the EU–US Data Privacy Framework and the EU's standard contractual clauses.</p>
-
-    <h2>HOW LONG</h2>
-    <p>Until you unsubscribe, ask us to delete your data, or the waitlist closes. After that it is deleted. If you unsubscribe, we mark you as unsubscribed so you never get more emails. Ask us, and we delete everything.</p>
-
-    <h2>YOUR RIGHTS</h2>
-    <p>You can at any time ask to see, correct or delete your data, restrict or object to how we use it, or get a copy of it. You can withdraw your consent whenever you want by using the unsubscribe link in any email or writing to <a href="mailto:hello@cevosports.com">hello@cevosports.com</a>. This does not affect what we did before you withdrew it. We answer within 30 days.</p>
-    <p style="margin-top:12px">You can also contact the Norwegian Data Protection Authority (<a href="https://www.datatilsynet.no">datatilsynet.no</a>).</p>
-  </div>
-  <div class="foot">PURSUIT OF GREATNESS</div>
+<a class="home" href="/" aria-label="Cevosports, back to the front page"><svg class="logo" viewBox="38 -1132 5170 1156" role="img" aria-label="cevo."><path d="M616 20Q434 20 304.5 -52.5Q175 -125 106.5 -254.5Q38 -384 38 -556Q38 -728 106.5 -857.5Q175 -987 304.5 -1059.5Q434 -1132 616 -1132Q781 -1132 901.0 -1072.5Q1021 -1013 1087.0 -905.5Q1153 -798 1154 -652H782Q777 -711 756.0 -751.0Q735 -791 701.0 -811.5Q667 -832 622 -832Q569 -832 530.0 -802.0Q491 -772 469.5 -711.0Q448 -650 448 -558Q448 -467 469.5 -405.0Q491 -343 530.0 -311.5Q569 -280 622 -280Q688 -280 731.5 -329.0Q775 -378 782 -466H1154Q1152 -318 1086.5 -208.5Q1021 -99 901.5 -39.5Q782 20 616 20Z" fill="#fff"/><path d="M1763.04 20Q1584.04 20 1454.54 -48.5Q1325.04 -117 1256.04 -246.0Q1187.04 -375 1187.04 -556Q1187.04 -729 1256.54 -858.5Q1326.04 -988 1453.04 -1060.0Q1580.04 -1132 1753.04 -1132Q1880.04 -1132 1982.54 -1092.5Q2085.04 -1053 2158.04 -978.5Q2231.04 -904 2270.04 -798.0Q2309.04 -692 2309.04 -558V-466H1311.04V-686H2121.04L1933.04 -640Q1933.04 -708 1913.04 -754.5Q1893.04 -801 1854.04 -825.5Q1815.04 -850 1757.04 -850Q1699.04 -850 1660.04 -825.5Q1621.04 -801 1601.04 -754.5Q1581.04 -708 1581.04 -640V-480Q1581.04 -414 1604.54 -365.0Q1628.04 -316 1671.04 -289.0Q1714.04 -262 1771.04 -262Q1812.04 -262 1845.54 -273.5Q1879.04 -285 1903.04 -307.0Q1927.04 -329 1939.04 -360H2305.04Q2286.04 -244 2216.54 -158.5Q2147.04 -73 2032.54 -26.5Q1918.04 20 1763.04 20Z" fill="#fff"/><path d="M3506.08 -1118 3130.08 0H2664.08L2290.08 -1118H2712.08L2898.08 -378H2910.08L3090.08 -1118Z" fill="#fff"/><path d="M4069.12 20Q3887.12 20 3757.62 -52.5Q3628.12 -125 3559.62 -254.5Q3491.12 -384 3491.12 -556Q3491.12 -728 3559.62 -857.5Q3628.12 -987 3757.62 -1059.5Q3887.12 -1132 4069.12 -1132Q4251.12 -1132 4380.62 -1059.5Q4510.12 -987 4578.62 -857.5Q4647.12 -728 4647.12 -556Q4647.12 -384 4578.62 -254.5Q4510.12 -125 4380.62 -52.5Q4251.12 20 4069.12 20ZM4071.12 -280Q4123.12 -280 4160.12 -313.0Q4197.12 -346 4217.12 -408.5Q4237.12 -471 4237.12 -558Q4237.12 -646 4217.12 -707.0Q4197.12 -768 4160.12 -800.0Q4123.12 -832 4071.12 -832Q4018.12 -832 3979.62 -800.0Q3941.12 -768 3921.12 -707.0Q3901.12 -646 3901.12 -558Q3901.12 -471 3921.12 -408.5Q3941.12 -346 3979.62 -313.0Q4018.12 -280 4071.12 -280Z" fill="#fff"/><path d="M5002.16 24Q4914.16 24 4855.16 -34.0Q4796.16 -92 4796.16 -179Q4796.16 -266 4855.16 -324.0Q4914.16 -382 5002.16 -382Q5090.16 -382 5149.16 -324.0Q5208.16 -266 5208.16 -179Q5208.16 -92 5149.16 -34.0Q5090.16 24 5002.16 24Z" fill="#4F6FE8"/></svg></a>
+<main>
+<h1>Privacy</h1>
+<p class="sub">The short answers are highlighted.</p>
+<section><h2>Who we are</h2><div><p>Cevosports, Norway, is the data controller for the waitlist. Write to <a href="mailto:hello@cevosports.com">hello@cevosports.com</a>.</p></div></section>
+<section><h2>What we collect</h2><div><p><mark>Your email address and the date you joined.</mark></p><p>If you choose to share them: a nickname, what you are pursuing and your story. We use your nickname to personalize your experience, and you can ask us to remove it at any time. If you unsubscribe, we record when, so we never email you again.</p></div></section>
+<section><h2>Why we collect it</h2><div><p>To give you a member number and send welcome, update and early access emails. The basis is your consent, GDPR art. 6(1)(a), which you give when you join. Joining is voluntary, but the waitlist needs an email address.</p><p><mark>We never sell your data or use it for ads.</mark> We don't share it for marketing or make automated decisions with it.</p></div></section>
+<section><h2>Who handles it</h2><div><p><mark>Only Cevosports has access.</mark> These providers process data for us:</p><p><b>Google</b> (Gmail, Google Sheets and Google Fonts) stores the list and sends the emails.</p><p><b>GitHub and Cloudflare</b> host the website and domain. They may log technical data such as your IP address to keep the site running and secure.</p><p>They may process data in the USA. The transfer is protected by the EU–US Data Privacy Framework and the EU's standard contractual clauses.</p></div></section>
+<section><h2>How long we keep it</h2><div><p><mark>Until you unsubscribe, ask us to delete it, or the waitlist closes.</mark></p><p>If you unsubscribe, we keep your address marked as unsubscribed so you never get more emails. Ask us, and we delete everything.</p></div></section>
+<section><h2>Your rights</h2><div><p><mark>You can see, correct or delete your data at any time.</mark></p><p>You can also restrict or object to how we use it, or get a copy. To withdraw your consent, use the unsubscribe link in any email or write to <a href="mailto:hello@cevosports.com">hello@cevosports.com</a>. This does not affect what we did before you withdrew it. We answer within 30 days.</p><p>You can also contact the Norwegian Data Protection Authority, <a href="https://www.datatilsynet.no">datatilsynet.no</a>.</p></div></section>
+<p class="date">Last updated 27 December 2026</p>
+</main>
 </div>
 </body>
 </html>
