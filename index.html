@@ -110,7 +110,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <p class="err" id="e3" role="alert"></p>
 <button class="swap" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Change jersey</button>
 </div>
-<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p><p class="err" id="e4" role="alert" style="min-height:0"></p>
+<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p><div id="live" class="row" style="gap:4px 18px"><span class="mute"><span aria-hidden="true" style="color:#4F6FE8">●</span> Live status · updated <span id="seen"></span></span><button type="button" class="alt" id="copy">Copy my private link</button></div><p class="err" id="e4" role="alert" style="min-height:0"></p>
 <style>h3{font-weight:900;font-size:22px;letter-spacing:-.02em}
 .next{list-style:none;padding:0;display:grid}.next li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding-bottom:22px;position:relative}.next li:last-child{padding-bottom:0}
 .next li:not(:last-child)::before{content:'';position:absolute;left:14px;top:32px;bottom:0;width:4px;background:var(--line)}.next li.done:not(:last-child)::before{background:var(--blue)}
@@ -148,7 +148,7 @@ const $=i=>document.getElementById(i), all=q=>[...document.querySelectorAll(q)];
 // Any member can pick any number, also one that others have. Only blocked numbers are refused.
 const BLOCKED=['88'];
 const SIZE={S:1,M:1,L:1,XL:1}, COLOUR={home:'White',away:'Black'};
-const blank=()=>({step:'join',nick:'',email:'',mail:null,status:'',back:false,joined:false,dirty:false,col:'home',no:'',size:'',side:'back',mode:'',num:0,again:false,key:'',busy:false,order:'',track:'',delivery:'',phase:Date.now()>=Date.UTC(2027,6,23,22)?3:Date.now()>=Date.UTC(2027,5,22,22)?2:1});
+const blank=()=>({step:'join',nick:'',email:'',mail:null,status:'',back:false,joined:false,dirty:false,col:'home',no:'',size:'',side:'back',mode:'',num:0,again:false,key:'',seen:'',busy:false,order:'',track:'',delivery:'',phase:Date.now()>=Date.UTC(2027,6,23,22)?3:Date.now()>=Date.UTC(2027,5,22,22)?2:1});
 let s=blank();
 // Nickname filter, Norwegian and English. The lists are only encoded to keep the words out of plain view.
 // PART is blocked anywhere in a name, WHOLE only as a word of its own.
@@ -219,6 +219,7 @@ function draw(){
   $('follow').hidden=!pre;$('main').hidden=!(club||ORDERS&&st==='saved'&&P<3||st==='shipped'&&s.track);$('main').textContent=st==='shipped'?'Track my jersey':club?'Customize my jersey':pre?'Pay now':open?'Order now':'Reserve my jersey';
   $('edit').hidden=club||locked();$('cancel').hidden=!(pre&&P===1);
   $('res').hidden=!ORDERS||P===3;$('save').className=ORDERS?'go line':'go';$('save').textContent=ORDERS?'Save for later':'Save my jersey';$('res').textContent=pre?'Update reservation':open?'Order now':'Reserve my jersey';$('save').hidden=pre;
+  $('live').hidden=!(ORDERS&&s.key&&s.mode&&s.mode!=='club'&&s.seen);$('seen').textContent=s.seen;
   if(s.joined)keep();
 }
 function keep(){try{localStorage.setItem('cevo-member',JSON.stringify({nick:s.nick,num:s.num,col:s.col,no:problem()?'':s.no,size:s.size,status:s.status,key:s.key}))}catch(e){}}
@@ -240,7 +241,8 @@ const finish=m=>{s.back=false;s.dirty=false;if(['saved','reserved','paid'].inclu
 // Orders: every save, pre-order and cancellation is stored first, and shown as done only when the server says so.
 const BUYER=['paid','production','packed','shipped','delivered'];
 const ask=async d=>(await fetch(ORDERS,{method:'POST',body:JSON.stringify(d)})).json();
-const take=j=>{if(j.email&&j.email!==s.email)s.email=j.email;Object.assign(s,{key:j.key,status:j.status,nick:j.nick,num:Number(j.member)||s.num,col:j.col,no:j.no,size:j.size,phase:j.phase,order:j.order||'',track:/^https:\/\//.test(j.track||'')?j.track:'',delivery:j.delivery||'',joined:true,dirty:false})};
+const clock=()=>new Date().toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+const take=j=>{s.seen=clock();if(j.email&&j.email!==s.email)s.email=j.email;Object.assign(s,{key:j.key,status:j.status,nick:j.nick,num:Number(j.member)||s.num,col:j.col,no:j.no,size:j.size,phase:j.phase,order:j.order||'',track:/^https:\/\//.test(j.track||'')?j.track:'',delivery:j.delivery||'',joined:true,dirty:false})};
 const WHY={exists:'This email already has a jersey. We have emailed you the link to it.',email:'Add a valid email.',nickname:'Pick another nickname in step 1.',number:'Pick another number.',locked:'The jersey is locked and can no longer be changed.',closed:'Ordering for Drop 001 has closed.',key:'We could not find that jersey. Try again.'};
 async function send(what){
   if(!ORDERS){if(what==='saved')finish(what);return}
@@ -251,13 +253,23 @@ async function send(what){
   s.busy=false;
   if(!o.ok||!o.jersey){if(o.code==='key')s.key='';say(WHY[o.code]||'Something went wrong. Nothing was changed. Try again.');draw();return}
   say('');take(o.jersey);finish(what==='cancelled'?what:s.status)}
-// Links in the emails: ?k=KEY opens the jersey, &go=preorder opens the choice. Cancelling always takes a tap on the button.
+// Live status: while the page is open and visible, it asks once a minute if something has changed.
+async function refresh(){
+  const k=s.key,ok=()=>ORDERS&&k&&s.key===k&&!s.busy&&s.step==='last'&&s.mode&&s.mode!=='club';if(document.hidden||!ok())return;
+  let o;try{o=await ask({action:'load',key:k})}catch(e){return}
+  if(!o.ok||!o.jersey||!ok())return;
+  const seen=()=>JSON.stringify([s.status,s.phase,s.order,s.track,s.delivery,s.col,s.no,s.size]),was=seen(),st=s.status;take(o.jersey);
+  if(s.status!==st){s.mode=s.status;s.back=false}
+  if(seen()!==was)draw();else $('seen').textContent=s.seen}
+setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
+$('copy').onclick=async()=>{const u=location.origin+'/?k='+encodeURIComponent(s.key);try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied. Only share it with people you trust.'}catch(e){prompt('Your private link',u)}setTimeout(()=>$('copy').textContent='Copy my private link',4000)};
+// Links in the emails: ?k=KEY opens the jersey, &go=edit opens step 2, &go=preorder opens the choice. Cancelling always takes a tap on the button.
 async function open_(){
   const q=new URLSearchParams(location.search),k=ORDERS&&(q.get('k')||s.key);if(!k)return;
   if(q.get('k'))history.replaceState(null,'','/');
   let o;try{o=await ask({action:'load',key:k})}catch(e){o={}}
   if(!o.ok||!o.jersey){if(q.get('k'))$('e1').textContent='We could not open your jersey. Try the link again.';return}
-  take(o.jersey);s.again=true;to('last',q.get('go')==='preorder'&&s.status==='saved'?'':s.status);s.back=!!s.mode;draw()}
+  take(o.jersey);s.again=true;if(q.get('go')==='edit'&&!locked()&&s.status!=='expired'){to('make');return}to('last',q.get('go')==='preorder'&&s.status==='saved'?'':s.status);s.back=!!s.mode;draw()}
 // Joining uses the real waitlist. The nickname goes with it, for the welcome email.
 $('f').onsubmit=async e=>{e.preventDefault();
   const email=$('email').value.trim(),btn=$('jb'),say=t=>$('e1').textContent=t;
