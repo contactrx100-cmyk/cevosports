@@ -148,7 +148,7 @@ const $=i=>document.getElementById(i), all=q=>[...document.querySelectorAll(q)];
 // Any member can pick any number, also one that others have. Only blocked numbers are refused.
 const BLOCKED=['88'];
 const SIZE={S:1,M:1,L:1,XL:1}, COLOUR={home:'White',away:'Black'};
-const blank=()=>({step:'join',nick:'',email:'',mail:null,status:'',back:false,joined:false,dirty:false,col:'home',no:'',size:'',side:'back',mode:'',num:0,again:false,key:'',seen:'',busy:false,order:'',track:'',delivery:'',phase:Date.now()>=Date.UTC(2027,6,23,22)?3:Date.now()>=Date.UTC(2027,5,22,22)?2:1});
+const blank=()=>({step:'join',nick:'',email:'',mail:null,status:'',back:false,joined:false,dirty:false,col:'home',no:'',size:'',side:'back',mode:'',num:0,again:false,key:'',id:'',seen:'',busy:false,order:'',track:'',delivery:'',phase:Date.now()>=Date.UTC(2027,6,23,22)?3:Date.now()>=Date.UTC(2027,5,22,22)?2:1});
 let s=blank();
 // Nickname filter, Norwegian and English. The lists are only encoded to keep the words out of plain view.
 // PART is blocked anywhere in a name, WHOLE only as a word of its own.
@@ -166,9 +166,25 @@ function mailRow(d){
   if(s.mail===null){d.append(s.email||'Not added',' ',el('button',{type:'button',className:'chg',id:'chg',textContent:s.email?'Change':'Add',onclick:()=>{s.mail=s.email;draw();$('mail2').focus()}}));return}
   const f=el('form',{className:'mfix',noValidate:true}),i=el('input',{type:'email',id:'mail2',value:s.mail,autocomplete:'email',ariaLabel:'Email',oninput:()=>{s.mail=i.value;m.textContent=''}}),m=el('span',{className:'err'});m.setAttribute('role','alert');
   f.append(i,el('button',{className:'go',textContent:'Save'}),m);
-  f.onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(!okMail(t)){m.textContent='Add a valid email.';i.focus();return}s.email=t;s.mail=null;draw();$('chg').focus()};
+  f.onsubmit=async e=>{e.preventDefault();const t=i.value.trim(),b=f.querySelector('button');if(!okMail(t)){m.textContent='Add a valid email.';i.focus();return}
+    if(b.disabled)return;b.disabled=true;b.textContent='Saving…';s.mail=t;const why=await newMail(t);
+    if(why){b.disabled=false;b.textContent='Save';m.textContent=why;return}s.mail=null;draw();$('chg').focus()};
   d.append(f)}
-const rows=()=>[...(s.order?[['Order',s.order]]:[]),...(who()?[['Member',who()]]:[]),...(s.email||ORDERS?[['Email',ORDERS&&!s.mode?mailRow:s.email]]:[]),['Jersey','Club Jersey 001'],['Colour',COLOUR[s.col]],['Number',s.no||'No number'],['Size',s.size],...(BUYER.includes(s.status)?[['Payment','Paid']]:[['Price','Announced before you pay'],['Payment','23 June–23 July 2027']])];
+// A new email is stored at once: on the jersey if there is one, otherwise on the membership. Returns the reason if it failed.
+async function newMail(t){
+  if(t.toLowerCase()===s.email.toLowerCase())return'';
+  try{
+    if(s.mode&&s.key&&ORDERS){
+      const o=await ask({action:'submit',key:s.key,status:BUYER.includes(s.status)?'reserved':s.status,email:t,nick:s.nick,col:s.col,no:s.no,size:s.size,website:''});
+      if(!o.ok||!o.jersey)return o.code==='exists'?'This email already has a jersey. Use another one.':WHY[o.code]||'Something went wrong. Try again.';
+      take(o.jersey);return''}
+    if(s.key){s.email=t;return''}                   // saved together with the jersey
+    if(s.id&&ORDERS){const d=await post({action:'email',id:s.id,email:t});if(d.ok){s.num=Number(d.num)||s.num;s.email=t;return''}}
+    const d=await post({email:t,nick:s.nick,t:Date.now()-loaded,hp:''});if(!d.ok)return'Something went wrong. Try again.';
+    s.num=Number(d.num)||0;s.id=d.id||'';s.email=t;return''
+  }catch(e){return'Something went wrong. Try again.'}}
+const post=async d=>(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json();
+const rows=()=>[...(s.order?[['Order',s.order]]:[]),...(who()?[['Member',who()]]:[]),['Email',s.mode==='expired'?s.email:mailRow],['Jersey','Club Jersey 001'],['Colour',COLOUR[s.col]],['Number',s.no||'No number'],['Size',s.size],...(BUYER.includes(s.status)?[['Payment','Paid']]:[['Price','Announced before you pay'],['Payment','23 June–23 July 2027']])];
 const list=(el,r)=>el.replaceChildren(...r.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;typeof b==='function'?b(d):d.textContent=b;return[t,d]}));
 function chips(box,items,key){$(box).replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(s[key]!==v)s.dirty=true;s[key]=v;draw()};return b}))}
 chips('col',Object.entries(COLOUR),'col');chips('size',Object.keys(SIZE).map(k=>[k,k]),'size');
@@ -222,9 +238,9 @@ function draw(){
   $('live').hidden=!(ORDERS&&s.key&&s.mode&&s.mode!=='club'&&s.seen);$('seen').textContent=s.seen;
   if(s.joined)keep();
 }
-function keep(){try{localStorage.setItem('cevo-member',JSON.stringify({nick:s.nick,num:s.num,col:s.col,no:problem()?'':s.no,size:s.size,status:s.status,key:s.key}))}catch(e){}}
+function keep(){try{localStorage.setItem('cevo-member',JSON.stringify({nick:s.nick,num:s.num,id:s.id,col:s.col,no:problem()?'':s.no,size:s.size,status:s.status,key:s.key}))}catch(e){}}
 function kept(){try{const d=JSON.parse(localStorage.getItem('cevo-member'));if(!d||typeof d.nick!=='string'||banned(d.nick)||!COLOUR[d.col]||!/^(\d\d)?$/.test(d.no)||(d.size&&!SIZE[d.size]))return null;
-  const st=d.status==='saved'&&d.size?'saved':'';return{nick:d.nick.slice(0,16),num:Number(d.num)||0,key:typeof d.key==='string'?d.key:'',col:d.col,no:d.no,size:d.size||'',status:st,step:st?'last':'make',mode:st,back:!!st,again:true,joined:true}}catch(e){return null}}
+  const st=d.status==='saved'&&d.size?'saved':'';return{nick:d.nick.slice(0,16),num:Number(d.num)||0,key:typeof d.key==='string'?d.key:'',id:typeof d.id==='string'?d.id:'',col:d.col,no:d.no,size:d.size||'',status:st,step:st?'last':'make',mode:st,back:!!st,again:true,joined:true}}catch(e){return null}}
 function to(step,mode=''){s.step=step;if(!mode)s.back=false;s.mail=null;s.mode=mode;$('e3').textContent=$('e4').textContent='';s.side=step==='make'?'front':'back';$('ok').checked=false;draw();scrollTo(0,0);const h=document.querySelector('[data-s='+step+'] h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}
 // Steps: go back to any earlier step, and forward as far as what is filled in allows.
 // Rules: change or cancel before 23 June, pay 23 June to 23 July, unpaid orders are cancelled after that.
@@ -255,10 +271,10 @@ async function send(what){
   say('');take(o.jersey);finish(what==='cancelled'?what:s.status)}
 // Live status: while the page is open and visible, it asks once a minute if something has changed.
 async function refresh(){
-  const k=s.key,ok=()=>ORDERS&&k&&s.key===k&&!s.busy&&s.step==='last'&&s.mode&&s.mode!=='club';if(document.hidden||!ok())return;
+  const k=s.key,ok=()=>ORDERS&&k&&s.key===k&&!s.busy&&s.mail===null&&s.step==='last'&&s.mode&&s.mode!=='club';if(document.hidden||!ok())return;
   let o;try{o=await ask({action:'load',key:k})}catch(e){return}
   if(!o.ok||!o.jersey||!ok())return;
-  const seen=()=>JSON.stringify([s.status,s.phase,s.order,s.track,s.delivery,s.col,s.no,s.size]),was=seen(),st=s.status;take(o.jersey);
+  const seen=()=>JSON.stringify([s.email,s.status,s.phase,s.order,s.track,s.delivery,s.col,s.no,s.size]),was=seen(),st=s.status;take(o.jersey);
   if(s.status!==st){s.mode=s.status;s.back=false}
   if(seen()!==was)draw();else $('seen').textContent=s.seen}
 setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
@@ -282,7 +298,7 @@ $('f').onsubmit=async e=>{e.preventDefault();
     try{
       // Spam trap: bots fill the hidden field or submit instantly. Show success, save nothing.
       if($('hp').value||Date.now()-loaded<2000){await new Promise(f=>setTimeout(f,800));s.num=0;s.again=false}
-      else{const d=await(await fetch(API,{method:'POST',body:JSON.stringify({email,nick:s.nick,t:Date.now()-loaded,hp:''})})).json();if(!d.ok)throw new Error(d.error||'x');s.num=Number(d.num)||0;s.again=!!d.again}
+      else{const d=await post({email,nick:s.nick,t:Date.now()-loaded,hp:''});if(!d.ok)throw new Error(d.error||'x');s.id=d.id||'';s.num=Number(d.num)||0;s.again=!!d.again}
     }catch(err){say('Something went wrong. Try again.');return}
     finally{btn.disabled=false;btn.textContent='Join'}
   }
