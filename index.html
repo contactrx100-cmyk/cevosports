@@ -109,9 +109,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <fieldset><legend>Number on the back <span style="font-weight:500">(optional)</span></legend><div class="digits"><input id="no-in" inputmode="numeric" maxlength="2" placeholder="00" autocomplete="off" aria-label="Two digits, 00 to 99" aria-describedby="no-msg"><p id="no-msg" aria-live="polite"></p></div></fieldset>
 <fieldset><legend>Size</legend><div class="opt" id="size"></div><p class="mute" id="fit" style="font-size:15px"></p><button type="button" class="alt" id="sg" style="align-self:start;justify-self:start">Size guide</button></fieldset>
 <fieldset><legend>Country</legend><select id="land" aria-label="Country" autocomplete="country"><option value="">Choose country</option></select><p class="mute" style="font-size:15px">Where should we ship it?</p></fieldset>
-<p class="err" id="e2" role="alert"></p>
 <div class="row"><button class="go" id="rev">Next</button><button class="alt" data-go="club">Skip for now</button></div>
-<p id="note"><strong>Nothing is charged now.</strong> You can change your design until you pre-order.</p>
 </section>
 <section data-s="last" hidden>
 <style>dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:18px}dt{color:var(--mute);font-weight:800}dd{font-weight:900;overflow-wrap:anywhere}.mfix{display:flex;flex-wrap:wrap;gap:8px}.mfix input{flex:1 1 190px;background:none;border:2px solid var(--line);border-radius:0;padding:8px 10px;font-weight:800;min-height:44px}.mfix .go{padding:8px 18px;font-size:16px}.mfix .err{flex-basis:100%;font-weight:500;font-size:15px;min-height:0}
@@ -119,10 +117,12 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <h2 id="dh" style="overflow-wrap:anywhere"></h2>
 <p class="mute" id="sl" style="font-size:16px;margin-bottom:-6px">Summary:</p>
 <dl id="sum"></dl>
+<style>.dates{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.dates div{border:2px solid var(--line);padding:14px 16px}.dates .op{background:#fff;color:#000;border-color:#fff}.dates small{display:block;font-weight:800;font-size:14px;color:var(--mute)}.dates .op small{color:#444}.dates b{display:block;font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.15;margin-top:4px}.dates .op b{font-size:27px}.dates p{grid-column:1/-1;font-weight:800}#choose .go{width:100%;max-width:380px}</style>
+<div class="dates" id="dates"><div class="op"><small id="dop">Pre-order opens</small><b>23 June 2027</b></div><div><small id="dcl">Closes</small><b>23 July 2027</b></div><p id="dleft"></p></div>
 <div id="choose" style="display:grid;gap:20px">
 <label class="ok" id="okl"><input type="checkbox" id="ok"><span id="okt"></span></label>
 <p class="err" id="e3" role="alert" style="min-height:0"></p>
-<div id="resbox"><button class="go pre" id="res">Pre-order and pay</button><p style="margin-top:10px"><strong>You pay on the next page.</strong> We confirm your order by email when we have received your payment.</p></div>
+<div id="resbox"><button class="go pre" id="res">Pre-order and pay</button><p id="free" style="margin-top:10px"></p></div>
 <div id="savebox"><button class="go line" id="save">Save my design</button></div>
 <button class="swap" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Edit jersey</button>
 <details id="how"><summary>How it works</summary></details>
@@ -216,13 +216,13 @@ const TZ={NO:'Oslo',SE:'Stockholm',DK:'Copenhagen',FI:'Helsinki',IS:'Reykjavik',
 const HERE=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop();return Object.keys(TZ).find(c=>TZ[c].split(' ').includes(z))||''}catch(e){return''}})();if(!s.land)s.land=HERE;
 const names=new Intl.DisplayNames(['en'],{type:'region'}), land=c=>c==='ZZ'?'Another country':names.of(c);
 ['NO',...[...EU,'IS','CH','GB','US','CA','AU','NZ'].sort((a,b)=>land(a).localeCompare(land(b))),'ZZ'].forEach(c=>$('land').append(el('option',{value:c,textContent:land(c)})));
-const rows=()=>[...(s.order?[['Order',s.order]]:[]),...(who()?[['Member',nameRow]]:[]),['Email',mailRow],['Jersey','Club Jersey 001, '+COLOUR[s.col].toLowerCase()],['Number',s.no||'No number'],['Size',s.size],...(s.land?[['Country',land(s.land)]]:[]),...(BUYER.includes(s.status)?[['Payment','Paid']]:[['Total price',PRICES[zone()]||'Announced before 23 June. Shipping included.']])];
+const rows=()=>[...(s.order?[['Order',s.order]]:[]),...(who()?[['Member',nameRow]]:[]),['Email',mailRow],['Jersey','Club Jersey 001, '+COLOUR[s.col].toLowerCase()],['Number',s.no||'No number'],['Size',s.size],...(s.land?[['Country',land(s.land)]]:[]),...(BUYER.includes(s.status)?[['Payment','Paid']]:[['Total price',PRICES[zone()]||'Shown here before 23 June, shipping included']])];
 const list=(el,r)=>el.replaceChildren(...r.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;typeof b==='function'?b(d):d.textContent=b;return[t,d]}));
 function chips(box,items,key){$(box).replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(s[key]!==v)s.dirty=true;s[key]=v;draw()};return b}))}
 chips('col',Object.entries(COLOUR),'col');chips('size',Object.keys(SIZE).map(k=>[k,k]),'size');
 function draw(){
   all('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s.step);const G=s.step==='guest'?guest:null,J=G||s;$('steps').hidden=!!G;
-  const at=['join','make','last'].indexOf(s.step);all('#steps li').forEach((e,i)=>{e.hidden=i===2&&!three();e.className=i<at&&!(i===1&&s.mode==='club')||BUYER.includes(s.mode)?'past':i===at&&s.mode!=='club'?'now':'';i===at?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current');e.firstChild.disabled=!can(i)});
+  const at=['join','make','last'].indexOf(s.step);all('#steps li').forEach((e,i)=>{e.className=i<at&&!(i===1&&s.mode==='club')||BUYER.includes(s.mode)?'past':i===at&&s.mode!=='club'?'now':'';i===at?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current');e.firstChild.disabled=!can(i)});
   $('wrap').classList.toggle('join',s.step==='join');
   $('im').setAttribute('href','/img/cut-'+J.col+'-'+s.side+'.webp');
   const dark=J.col==='away', c=dark?'#F1F0EC':'#17171A', shown=J.no;
@@ -237,7 +237,7 @@ function draw(){
   if($('no-in').value!==s.no)$('no-in').value=s.no;
   const p=problem();$('no-msg').textContent=p||(s.no?'Looks good.':'Pick 00 to 99, or leave it empty for no number.');
   $('fit').textContent='Boxy fit. Pick your normal size. Exact measurements come before pre-order opens.';
-  $('land').value=s.land;$('rev').disabled=!!p||!s.size||!s.land||s.busy;$('rev').textContent=three()?'Next':'Save my design';$('note').hidden=three();$('when').textContent=s.phase===1?'opens for pre-order on 23 June 2027 and closes on 23 July 2027. Design yours now.':s.phase===2?'is open for pre-order until 23 July 2027. Design yours now.':'has closed for pre-order. You can still save a design.';$('res').disabled=s.phase!==2||!ORDERS||s.busy||!s.email||s.mail!==null;$('save').disabled=s.busy||!!ORDERS&&(!s.email||s.mail!==null);
+  $('land').value=s.land;$('rev').disabled=!!p||!s.size||!s.land;$('when').textContent=s.phase===1?'opens for pre-order on 23 June 2027 and closes on 23 July 2027. Design yours now.':s.phase===2?'is open for pre-order until 23 July 2027. Design yours now.':'has closed for pre-order. You can still save a design.';$('res').disabled=s.phase!==2||!ORDERS||s.busy||!s.email||s.mail!==null;$('save').disabled=s.busy||!!ORDERS&&(!s.email||s.mail!==null);
   $('okt').textContent=s.no?'My number and size are correct. The jersey is made just for me.':'My size is correct, and I want no number.';
   const club=s.mode==='club';
   $('choose').hidden=!!s.mode;$('after').hidden=!s.mode;$('sum').hidden=club;list($('sum'),rows());
@@ -245,8 +245,13 @@ function draw(){
   
   const H={club:'You are in the club'+(who()?': '+who():'')+'.',saved:'Design saved.',paid:'Order confirmed.',production:'In production.',packed:'Packed by us.',shipped:'On its way.',delivered:'Delivered.'};
   const D={club:'You can design a jersey any time before 23 July 2027.',
-    saved:(P===1?'Nothing is ordered or paid. Pre-order opens 23 June 2027 and closes 23 July 2027.':P===2?'Pre-order is open until 23 July 2027.':'Pre-order for Drop 001 has closed. Your design is still saved.')+(P===3?'':ORDERS?' We have sent the link to your design to '+s.email+'.':' Your design is saved in this browser, so come back on this device.'),
+    saved:(P===1?'Nothing is ordered or paid.':P===2?'Your design is ready to pre-order.':'Your design is still saved.')+(P===3?'':ORDERS?' We have sent the link to your design to '+s.email+'.':' Your design is saved in this browser, so come back on this device.'),
     paid:'Thank you. Your payment is received, and the jersey is yours. We email you when something happens.',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
+  $('okl').hidden=!open;$('dates').hidden=club||buy;$('dop').textContent=P===1?'Pre-order opens':'Pre-order opened';$('dcl').textContent=P===3?'Closed':'Closes';
+  const lefts=n=>n<1?'less than a day':n+(n===1?' day':' days'),until=e=>Math.floor((e-Date.now())/864e5);$('dleft').textContent=P===1?'Opens in '+lefts(until(Date.UTC(2027,5,22,22)))+'.':P===2?'Open now. Closes in '+lefts(until(Date.UTC(2027,6,23,22)))+'.':'Pre-order for Drop 001 has closed.';
+  $('resbox').hidden=P===3;$('res').textContent=open?'Pre-order and pay':'Pre-order opens 23 June';$('save').className=open?'go line':'go';
+  open?$('savebox').before($('resbox')):$('resbox').before($('savebox'));
+  $('free').replaceChildren(el('strong',{textContent:open?'You pay on the next page.':'Nothing is charged now.'}),open?' We confirm your order by email when we have received your payment.':' You can change your design until you pre-order.');
   $('dh').textContent=s.back&&soft?'Welcome back'+(who()?', '+who():'')+'.':!s.mode?'Your jersey.':H[st];
   if(s.nick&&$('dh').textContent.endsWith(s.nick+'.'))$('dh').replaceChildren($('dh').textContent.slice(0,-s.nick.length-1),el('span',{textContent:s.nick+'.',className:'dot'}));
   $('dt').textContent=D[st]||'';
@@ -254,7 +259,7 @@ function draw(){
   const now=BUYER.indexOf(st), prod=['Production','FROM 26 JULY','We order every pre-ordered jersey. You can follow yours here, all the way to your door.'];
   const wait=[['Pre-order opens','23 JUNE',(ORDERS?'We email you. ':'')+'Open your design, check it and pay.'],['Pre-order closes','23 JULY','Last day to pre-order.'],prod], pay=['Pre-order and pay','OPEN NOW · UNTIL 23 JULY','We confirm your order by email when we have received your payment.'];
   const plan=club||(P===3&&!buy)?[]:buy?['Order confirmed','In production','Packed by us','On its way','Delivered'].map((h,i)=>[h,i<now?'COMPLETED':i===now?'NOW':i===now+1?'NEXT':'',i===now?['We order production on 26 July.',s.delivery?'Estimated delivery: '+s.delivery+'.':'Your jersey is being made.','We have your jersey and are packing it.','Your jersey is in the post.','Enjoy it.'][i]:'']):
-    s.mode?[['Design saved','COMPLETED · NOW',''],...(open?[pay,prod]:wait)]:open?[pay,prod]:[];
+    s.mode?[['Design saved','COMPLETED · NOW',''],...(open?[pay,prod]:wait)]:open?[pay,prod]:P===1?[['Save your design','YOU ARE HERE','You can change it until you pre-order.'],...wait]:[];
   const done=!s.mode?0:buy?(now===4?5:Math.max(1,now)):1;
   $('next').replaceChildren(...plan.map(([h,w,t],i)=>{const li=el('li',{className:i<done?'done':i===done?'here':'later'}),d=el('div',{});d.append(el('b',{textContent:h}),el('small',{textContent:i===done&&s.mode&&!buy&&!open?'NEXT · '+w:w}),el('p',{textContent:!s.mode||i===done||buy?t:''}));li.append(el('i',{textContent:i+1}),d);return li}));
   if(s.mode)$('e4').after($('jh'),$('next'));else $('how').append($('next'));$('how').hidden=!plan.length;
@@ -268,13 +273,11 @@ function draw(){
 function keep(){try{localStorage.setItem('cevo-member',JSON.stringify({nick:s.nick,num:s.num,id:s.id,col:s.col,no:problem()?'':s.no,size:s.size,land:s.land,status:s.status,key:s.key}))}catch(e){}}
 function kept(){try{const d=JSON.parse(localStorage.getItem('cevo-member'));if(!d||typeof d.nick!=='string'||banned(d.nick)||!COLOUR[d.col]||!/^(\d\d)?$/.test(d.no)||(d.size&&!SIZE[d.size]))return null;
   const st=d.status==='saved'&&d.size&&d.land?'saved':'';return{nick:d.nick.slice(0,16),num:Number(d.num)||0,key:typeof d.key==='string'?d.key:'',id:typeof d.id==='string'?d.id:'',col:d.col,no:d.no,size:d.size||'',land:/^[A-Z]{2}$/.test(d.land||'')?d.land:HERE,status:st,step:st?'last':'make',mode:st,back:!!st,again:true,joined:true}}catch(e){return null}}
-function to(step,mode=''){s.step=step;if(!mode)s.back=false;s.mail=null;s.mode=mode;$('e2').textContent=$('e3').textContent=$('e4').textContent='';s.side=step==='make'?'front':'back';$('ok').checked=false;draw();scrollTo(0,0);const h=document.querySelector('[data-s='+step+'] h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}
+function to(step,mode=''){s.step=step;if(!mode)s.back=false;s.mail=null;s.mode=mode;$('e3').textContent=$('e4').textContent='';s.side=step==='make'?'front':'back';$('ok').checked=false;draw();scrollTo(0,0);const h=document.querySelector('[data-s='+step+'] h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}
 // Steps: go back to any earlier step, and forward as far as what is filled in allows.
 // Rules: until 23 June you can only save a design. From 23 June to 23 July you pre-order and pay. After payment the jersey is locked.
 const locked=()=>BUYER.includes(s.status);
-// Step 3 only exists while pre-order is open, and for those who have paid. Otherwise the design is saved directly in step 2.
-const three=()=>s.phase===2||locked();
-const STEPS=['join','make','last'], can=i=>locked()?i===2:i===0||(s.joined&&(i===1||(three()?!problem()&&!!s.size&&!!s.land:s.status==='saved'&&!s.dirty)));
+const STEPS=['join','make','last'], can=i=>locked()?i===2:i===0||(s.joined&&(i===1||(!problem()&&!!s.size&&!!s.land)));
 const review=()=>to('last',s.status&&!s.dirty?s.status:'');
 const go=i=>{if(i<0||i>2||i===STEPS.indexOf(s.step)||!can(i))return;i===2?review():to(STEPS[i])};
 all('#steps button').forEach((b,i)=>b.onclick=()=>go(i));
@@ -292,7 +295,7 @@ const WHY={exists:'This email already has a design. We have emailed you the link
 async function send(pay){
   if(!ORDERS){if(!pay)finish('saved');return}
   if(s.busy)return;
-  const say=x=>{$('e2').textContent=$('e3').textContent=x};
+  const say=x=>{$('e3').textContent=x};
   s.busy=true;say(pay?'Opening the payment page…':'Saving…');draw();let o;
   try{o=await ask({action:'submit',key:s.key,email:s.email,nick:s.nick,col:s.col,no:s.no,size:s.size,country:s.land,quiet:!!pay,website:$('hp').value})}catch(e){o={}}
   s.busy=false;
@@ -342,7 +345,7 @@ $('nick').oninput=e=>{s.nick=e.target.value.trim();s.joined=false;$('e1').textCo
 $('email').oninput=()=>{s.joined=false;$('e1').textContent='';draw()};
 $('no-in').oninput=e=>{s.no=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=s.no;s.side='back';s.dirty=true;draw()};
 $('bk').onclick=()=>{s.side='back';draw()};$('fr').onclick=()=>{s.side='front';draw()};
-$('rev').onclick=()=>three()?review():send(false);$('ok').onchange=()=>{$('e3').textContent='';draw()};$('res').onclick=()=>{if(!$('ok').checked){$('e3').textContent='Tick the box above first.';$('ok').focus();return}send(true)};
+$('rev').onclick=review;$('ok').onchange=()=>{$('e3').textContent='';draw()};$('res').onclick=()=>{if(s.phase!==2)return;if(!$('ok').checked){$('e3').textContent='Tick the box above first.';$('ok').focus();return}send(true)};
 // Picture for a Story, 1080 x 1920, drawn on the device. Nothing is uploaded.
 let shot=null;
 async function picture(){
