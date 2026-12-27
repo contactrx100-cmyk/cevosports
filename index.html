@@ -65,7 +65,7 @@ h1{font-size:clamp(64px,12vw,164px)}
 .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 </style>
 <header><svg class="logo" viewBox="38 -1132 5170 1156" role="img" aria-label="cevo."><path d="M616 20Q434 20 304.5 -52.5Q175 -125 106.5 -254.5Q38 -384 38 -556Q38 -728 106.5 -857.5Q175 -987 304.5 -1059.5Q434 -1132 616 -1132Q781 -1132 901.0 -1072.5Q1021 -1013 1087.0 -905.5Q1153 -798 1154 -652H782Q777 -711 756.0 -751.0Q735 -791 701.0 -811.5Q667 -832 622 -832Q569 -832 530.0 -802.0Q491 -772 469.5 -711.0Q448 -650 448 -558Q448 -467 469.5 -405.0Q491 -343 530.0 -311.5Q569 -280 622 -280Q688 -280 731.5 -329.0Q775 -378 782 -466H1154Q1152 -318 1086.5 -208.5Q1021 -99 901.5 -39.5Q782 20 616 20Z" fill="#fff"/><path d="M1763.04 20Q1584.04 20 1454.54 -48.5Q1325.04 -117 1256.04 -246.0Q1187.04 -375 1187.04 -556Q1187.04 -729 1256.54 -858.5Q1326.04 -988 1453.04 -1060.0Q1580.04 -1132 1753.04 -1132Q1880.04 -1132 1982.54 -1092.5Q2085.04 -1053 2158.04 -978.5Q2231.04 -904 2270.04 -798.0Q2309.04 -692 2309.04 -558V-466H1311.04V-686H2121.04L1933.04 -640Q1933.04 -708 1913.04 -754.5Q1893.04 -801 1854.04 -825.5Q1815.04 -850 1757.04 -850Q1699.04 -850 1660.04 -825.5Q1621.04 -801 1601.04 -754.5Q1581.04 -708 1581.04 -640V-480Q1581.04 -414 1604.54 -365.0Q1628.04 -316 1671.04 -289.0Q1714.04 -262 1771.04 -262Q1812.04 -262 1845.54 -273.5Q1879.04 -285 1903.04 -307.0Q1927.04 -329 1939.04 -360H2305.04Q2286.04 -244 2216.54 -158.5Q2147.04 -73 2032.54 -26.5Q1918.04 20 1763.04 20Z" fill="#fff"/><path d="M3506.08 -1118 3130.08 0H2664.08L2290.08 -1118H2712.08L2898.08 -378H2910.08L3090.08 -1118Z" fill="#fff"/><path d="M4069.12 20Q3887.12 20 3757.62 -52.5Q3628.12 -125 3559.62 -254.5Q3491.12 -384 3491.12 -556Q3491.12 -728 3559.62 -857.5Q3628.12 -987 3757.62 -1059.5Q3887.12 -1132 4069.12 -1132Q4251.12 -1132 4380.62 -1059.5Q4510.12 -987 4578.62 -857.5Q4647.12 -728 4647.12 -556Q4647.12 -384 4578.62 -254.5Q4510.12 -125 4380.62 -52.5Q4251.12 20 4069.12 20ZM4071.12 -280Q4123.12 -280 4160.12 -313.0Q4197.12 -346 4217.12 -408.5Q4237.12 -471 4237.12 -558Q4237.12 -646 4217.12 -707.0Q4197.12 -768 4160.12 -800.0Q4123.12 -832 4071.12 -832Q4018.12 -832 3979.62 -800.0Q3941.12 -768 3921.12 -707.0Q3901.12 -646 3901.12 -558Q3901.12 -471 3921.12 -408.5Q3941.12 -346 3979.62 -313.0Q4018.12 -280 4071.12 -280Z" fill="#fff"/><path d="M5002.16 24Q4914.16 24 4855.16 -34.0Q4796.16 -92 4796.16 -179Q4796.16 -266 4855.16 -324.0Q4914.16 -382 5002.16 -382Q5090.16 -382 5149.16 -324.0Q5208.16 -266 5208.16 -179Q5208.16 -92 5149.16 -34.0Q5090.16 24 5002.16 24Z" fill="#4F6FE8"/></svg><span id="who" style="font-weight:900;font-size:19px"></span></header>
-<ol class="steps" id="steps"><li><button type="button">1. Join</button></li><li><button type="button">2. Customize</button></li><li><button type="button">3. Pre-order <span style="font-weight:500">(optional)</span></button></li></ol>
+<ol class="steps" id="steps"><li><button type="button">1. Join</button></li><li><button type="button">2. Customize</button></li><li><button type="button">3. Reserve <span style="font-weight:500">(optional)</span></button></li></ol>
 <div class="wrap join" id="wrap">
 <div class="pic"><svg viewBox="0 0 1300 1248" role="img" aria-labelledby="alt"><title id="alt">Club jersey</title><image id="im" width="1300" height="1248"/><g id="no" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="359" letter-spacing="4" stroke-linejoin="miter"><text id="n2" x="645" y="689" stroke-width="5"/></g></svg>
 <div class="turn"><button type="button" id="fr">Front</button><button type="button" id="bk">Back</button></div></div>
@@ -106,20 +106,21 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <div id="choose" style="display:grid;gap:20px">
 <p id="ch"></p>
 <label class="ok" id="okl"><input type="checkbox" id="ok"><span id="okt"></span></label>
-<div class="row"><button class="go" id="res" disabled>Pre-order</button><button class="go line" id="save">Save for later</button></div>
+<div class="row"><button class="go" id="res" disabled>Reserve my jersey</button><button class="go line" id="save">Save for later</button></div>
+<p class="err" id="e3" role="alert"></p>
 <button class="swap" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Change jersey</button>
 </div>
-<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p>
+<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p><p class="err" id="e4" role="alert" style="min-height:0"></p>
 <style>h3{font-weight:900;font-size:22px;letter-spacing:-.02em}
 .next{list-style:none;padding:0;display:grid}.next li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding-bottom:22px;position:relative}.next li:last-child{padding-bottom:0}
-.next li:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line)}.next li.done:not(:last-child)::before{background:var(--blue)}
-.next i{font-style:normal;font-weight:900;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid #5a5a5a;color:var(--mute)}.next .done i{background:#2541B2;border-color:var(--blue);color:#fff}
+.next li:not(:last-child)::before{content:'';position:absolute;left:14px;top:32px;bottom:0;width:4px;background:var(--line)}.next li.done:not(:last-child)::before{background:var(--blue)}
+.next i{font-style:normal;font-weight:900;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid #5a5a5a;color:var(--mute)}.next .here i{border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px #4F6FE855}.next .here small{color:#8ea3ff}.next .done i{background:#2541B2;border-color:var(--blue);color:#fff}
 .next b{display:block;font-weight:900;font-size:18px;line-height:32px}.next small{display:block;font-weight:800;font-size:13px;color:var(--mute)}.next .done small{color:#8ea3ff}.next p{margin-top:4px;overflow-wrap:anywhere}.next .later b,.next .later p{color:#b5b5b5}
 .stop{background:none;border:2px solid var(--line);padding:12px 20px;font-weight:800}.stop:hover{border-color:#fff}</style>
 <h3 id="jh"></h3>
 <ol class="next" id="next"></ol>
 <h3 id="mh">Manage your reservation</h3>
-<div class="row" id="acts"><button class="go" id="main"></button><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Change jersey</button><button class="stop" id="cancel">Cancel order</button><button class="alt" id="again">Start over</button></div></div>
+<div class="row" id="acts"><button class="go" id="main"></button><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Change jersey</button><button class="stop" id="cancel">Cancel reservation</button><button class="alt" id="again">Start over</button></div></div>
 </section>
 </main></div>
 <footer>
@@ -137,16 +138,16 @@ document.getElementById('cd-d').textContent=p(Math.floor(s/86400),3);document.ge
 document.getElementById('cd-m').textContent=p(Math.floor(s%3600/60),2);document.getElementById('cd-s').textContent=p(s%60,2);}
 tick();setInterval(tick,1000);})();
 {
-// Update TAKEN every Sunday with the real number of members.
+// Members so far. Only shown until the real number has been fetched from the waitlist.
 const TAKEN=39;
-// Turn on when jersey orders are stored (Google Sheet "Cevosports jerseys"). Until then a design is only kept in the visitor's browser and nothing can be ordered.
-const ORDERS=false;
+// Becomes the address of the Google script when that script says it can store jerseys. Until then a design is only kept in the visitor's browser and nothing can be reserved.
+let ORDERS='';
 const API='https://script.google.com/macros/s/AKfycbxMQEfqvAUdDhcBYq2XZXuCiNClxlY61XqAvPqdJy-t6njiA5pB15nf94_tN4kYCh9kgw/exec', loaded=Date.now();
 const $=i=>document.getElementById(i), all=q=>[...document.querySelectorAll(q)];
 // Any member can pick any number, also one that others have. Only blocked numbers are refused.
 const BLOCKED=['88'];
 const SIZE={S:1,M:1,L:1,XL:1}, COLOUR={home:'White',away:'Black'};
-const blank=()=>({step:'join',nick:'',email:'',mail:null,status:'',back:false,joined:false,dirty:false,col:'home',no:'',size:'',side:'back',mode:'',num:0,again:false,phase:Date.now()>=Date.UTC(2027,6,30,22)?3:Date.now()>=Date.UTC(2027,6,22,22)?2:1});
+const blank=()=>({step:'join',nick:'',email:'',mail:null,status:'',back:false,joined:false,dirty:false,col:'home',no:'',size:'',side:'back',mode:'',num:0,again:false,key:'',busy:false,phase:Date.now()>=Date.UTC(2027,6,30,22)?3:Date.now()>=Date.UTC(2027,6,22,22)?2:1});
 let s=blank();
 // Nickname filter, Norwegian and English. The lists are only encoded to keep the words out of plain view.
 // PART is blocked anywhere in a name, WHOLE only as a word of its own.
@@ -166,7 +167,7 @@ function mailRow(d){
   f.append(i,el('button',{className:'go',textContent:'Save'}),m);
   f.onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(!okMail(t)){m.textContent='Add a valid email.';i.focus();return}s.email=t;s.mail=null;draw();$('chg').focus()};
   d.append(f)}
-const rows=()=>[...(who()?[['Member',who()]]:[]),...(s.email?[['Email',ORDERS?mailRow:s.email]]:[]),['Jersey','Club Jersey 001'],['Colour',COLOUR[s.col]],['Number',s.no||'No number'],['Size',s.size],['Price','Announced before you pay']];
+const rows=()=>[...(who()?[['Member',who()]]:[]),...(s.email||ORDERS?[['Email',ORDERS&&!s.mode?mailRow:s.email]]:[]),['Jersey','Club Jersey 001'],['Colour',COLOUR[s.col]],['Number',s.no||'No number'],['Size',s.size],['Price','Announced before you pay'],['Payment',s.status==='paid'?'Paid':'23–30 July 2027']];
 const list=(el,r)=>el.replaceChildren(...r.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;typeof b==='function'?b(d):d.textContent=b;return[t,d]}));
 function chips(box,items,key){$(box).replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(s[key]!==v)s.dirty=true;s[key]=v;draw()};return b}))}
 chips('col',Object.entries(COLOUR),'col');chips('size',Object.keys(SIZE).map(k=>[k,k]),'size');
@@ -187,40 +188,42 @@ function draw(){
   if($('no-in').value!==s.no)$('no-in').value=s.no;
   const p=problem();$('no-msg').textContent=p||(s.no?'Looks good.':'Pick 00 to 99, or leave it empty for no number.');
   $('fit').textContent='Boxy fit. Pick your normal size. Exact measurements come before you order.';
-  $('rev').disabled=!!p||!s.size;$('res').disabled=!$('ok').checked||!s.email||s.mail!==null;$('save').disabled=ORDERS&&(!s.email||s.mail!==null);
+  $('rev').disabled=!!p||!s.size;$('res').disabled=s.busy||!$('ok').checked||!s.email||s.mail!==null;$('save').disabled=s.busy||!!ORDERS&&(!s.email||s.mail!==null);$('cancel').disabled=s.busy;
   $('okt').textContent=s.no?'My number and size are correct. The jersey is made just for me.':'My size is correct, and I want no number.';
   const club=s.mode==='club';
   $('choose').hidden=!!s.mode;$('after').hidden=!s.mode;$('sum').hidden=club;list($('sum'),rows());
   $('okl').hidden=!ORDERS;const st=club?'club':s.status==='reserved'&&s.phase===3?'expired':s.status, pre=st==='reserved', P=s.phase, soft=P===1&&!club;
-  $('ch').replaceChildren(...(!ORDERS&&P<3?[['Pre-orders open soon.',' Save your jersey now and finish the pre-order here when they open. Nothing is ordered or paid.']]:P===3?[['','Ordering for Drop 001 has closed. You can still save your design.']]:[P===1?['Pre-order:',' pay nothing today. Change or cancel until 23 July 2027, then pay by 30 July.']:['Order now:',' pay by 30 July 2027 to confirm. The jersey cannot be changed after you order.'],['Save for later:',' keep the design. Nothing is ordered.']]).flatMap(([h,t],i)=>[...(i?[el('br',{})]:[]),el('strong',{textContent:h}),t]));
+  $('ch').replaceChildren(...(!ORDERS&&P<3?[['Reservations open soon.',' Save your jersey now and reserve it here when they open. Nothing is ordered or paid.']]:P===3?[['','Ordering for Drop 001 has closed. You can still save your design.']]:[P===1?['Reserve:',' pay nothing today. You pay between 23 and 30 July 2027. Change or cancel until 23 July.']:['Order now:',' pay by 30 July 2027 to confirm. The jersey cannot be changed after you order.'],['Save for later:',' keep the design. Nothing is ordered.']]).flatMap(([h,t],i)=>[...(i?[el('br',{})]:[]),el('strong',{textContent:h}),t]));
   const H={club:'You are in the club'+(who()?': '+who():'')+'.',saved:'Saved for later.',reserved:P===1?'Your jersey is reserved.':'Time to pay.',paid:'Order confirmed.',expired:'Order cancelled.'};
   const D={club:'You can customize a jersey any time before 23 July 2027.',
-    saved:P===3?'Ordering for Drop 001 has closed. Your design is still saved.':P===2?'Your design is saved. You can order until 30 July 2027.':'Nothing is ordered yet. '+(ORDERS?'We have sent the link to your design to '+s.email+'.':'Your design is saved in this browser, so come back on this device.'),
-    reserved:P===1?'Nothing is paid yet, and we have sent the confirmation to '+s.email+'.':'Pay by 30 July 2027 to confirm your order. The jersey is locked. If you do not want it, do nothing and it is cancelled.',
+    saved:P===3?'Ordering for Drop 001 has closed. Your design is still saved.':P===2?'Your design is saved. You can order until 30 July 2027.':'Nothing is reserved yet. '+(ORDERS?'We have sent the link to your design to '+s.email+'.':'Your design is saved in this browser, so come back on this device.'),
+    reserved:P===1?'Nothing is paid yet. You pay between 23 and 30 July 2027. We have sent the confirmation to '+s.email+'.':'Pay by 30 July 2027 to confirm your order. The jersey is locked. If you do not want it, do nothing and it is cancelled.',
     paid:'Paid and confirmed. The jersey can no longer be changed.',expired:'It was not paid by 30 July 2027, so it was cancelled automatically. You have not been charged.'};
-  $('dh').textContent=s.back&&soft?'Welcome back'+(who()?', '+who():'')+'.':!s.mode?'Your jersey.':s.mode==='cancelled'&&st==='saved'?'Order cancelled.':H[st];
+  $('dh').textContent=s.back&&soft?'Welcome back'+(who()?', '+who():'')+'.':!s.mode?'Your jersey.':s.mode==='cancelled'&&st==='saved'?'Reservation cancelled.':H[st];
   if(s.nick&&$('dh').textContent.endsWith(s.nick+'.'))$('dh').replaceChildren($('dh').textContent.slice(0,-s.nick.length-1),el('span',{textContent:s.nick+'.',className:'dot'}));
   $('dt').textContent=s.mode==='cancelled'&&st==='saved'?'Your reservation is cancelled, but the design is still saved.':D[st]||'';
   // Same journey as in the email. Done steps are blue, coming steps grey.
   const paid=st==='paid', gone=st==='expired', open=P===2;
-  const pay=['Payment opens',open?'OPEN NOW':'23 JULY',open?"We've emailed you a payment link with the final price, including shipping.":"We'll email you a payment link with the final price, including shipping. The jersey can no longer be changed."];
-  const conf=['Confirm your order',paid?'COMPLETED':gone?'NOT PAID':'30 JULY · DEADLINE',paid?'Payment received. Your order is confirmed.':gone?'The order was cancelled automatically after 30 July.':'Complete payment to confirm your jersey. Unpaid orders are cancelled automatically.'];
-  const rest=[['Production begins',paid&&P===3?'NOW':'AFTER PRE-ORDER CLOSES','We start producing the jerseys based on confirmed orders.'],['On its way','DELIVERY',"You'll receive tracking information when your jersey ships."]];
-  const placed=['Pre-order placed',P===1?'COMPLETED · NOW':'COMPLETED','Your jersey has been reserved.'+(P===1?' You can edit or cancel until 23 July.':'')], kept1=['Design saved','COMPLETED · NOW','Your jersey is saved. Nothing is reserved yet.'];
-  const plan=club||(st==='saved'&&P===3)?[]:st==='saved'?(P===1?[kept1,['Pre-order',ORDERS?'OPTIONAL · UNTIL 23 JULY':'OPTIONAL · OPENS SOON','Reserve your jersey and pay nothing today.'],pay,conf,...rest]:[kept1,['Order and pay','OPTIONAL · UNTIL 30 JULY','Order now and pay by 30 July.'],...rest]):gone?[placed,['Payment opens','CLOSED','The payment window has closed.'],conf]:[placed,paid?[pay[0],'COMPLETED',pay[2]]:pay,conf,...rest];
-  const done=paid?(P===3?4:3):gone?2:pre&&open?2:1;
-  $('next').replaceChildren(...plan.map(([h,w,t],i)=>{const li=el('li',{className:i<done?'done':'later'}),d=el('div',{});d.append(el('b',{textContent:h}),el('small',{textContent:w}),el('p',{textContent:t}));li.append(el('i',{textContent:i+1}),d);return li}));
+  const check=['Final check',P===1?'16–22 JULY':'COMPLETED','Last chance to change your number, size or colour, or to cancel. We remind you by email on 16 July.'];
+  const pay=['Pay',paid?'COMPLETED':gone?'NOT PAID':open?'OPEN NOW · UNTIL 30 JULY':'23–30 JULY',paid?'Payment received. Your order is confirmed.':gone?'The order was cancelled automatically. You owe nothing.':open?'Use the payment link in the email. We confirm your order by email when it is paid.':'On 23 July you get an email with a payment link and the final price, including shipping. Pay by 30 July and your order is confirmed by email. Not paid? It is cancelled automatically, and you owe nothing.'];
+  const rest=[['Production',paid&&P===3?'NOW':'FROM 2 AUGUST','On 2 August we order production of every jersey that is paid.'],['Delivery','WE EMAIL YOU TRACKING','You get tracking when your jersey ships.']];
+  const placed=['Jersey reserved',P===1?'COMPLETED · NOW':'COMPLETED','Your jersey is reserved for you.'+(P===1?' You can edit or cancel until 23 July.':'')], kept1=['Design saved','COMPLETED · NOW','Your jersey is saved. Nothing is reserved yet.'];
+  const first=ORDERS?['Reserve or save','YOU ARE HERE','Reserve your jersey and pay nothing today, or save the design for later.']:['Save your jersey','YOU ARE HERE','Keep your design. Nothing is ordered yet.'];
+  const plan=!s.mode?(P===1?(ORDERS?[first,check,pay,...rest]:[first,['Reserve your jersey','OPTIONAL · OPENS SOON','Pay nothing today.'],check,pay,...rest]):P===2?[['Order and pay','YOU ARE HERE','Order now and pay by 30 July.'],...rest]:[]):club||(st==='saved'&&P===3)?[]:st==='saved'?(P===1?[kept1,['Reserve your jersey',ORDERS?'OPTIONAL · UNTIL 23 JULY':'OPTIONAL · OPENS SOON','Pay nothing today.'],check,pay,...rest]:[kept1,['Order and pay','OPTIONAL · UNTIL 30 JULY','Order now and pay by 30 July.'],...rest]):gone?[placed,check,pay]:[placed,check,pay,...rest];
+  const done=!s.mode?0:paid?(P===3?4:3):gone?2:pre&&open?2:1;
+  $('next').replaceChildren(...plan.map(([h,w,t],i)=>{const li=el('li',{className:i<done?'done':i===done&&!gone?'here':'later'}),d=el('div',{});d.append(el('b',{textContent:h}),el('small',{textContent:i===done&&s.mode&&!gone&&!/^(OPEN|WE)/.test(w)?'NEXT · '+w:w}),el('p',{textContent:t}));li.append(el('i',{textContent:i+1}),d);return li}));
+  if(s.mode)$('e4')?$('e4').after($('jh'),$('next')):$('dt').after($('jh'),$('next'));else $('choose').append($('jh'),$('next'));
   pre&&P===1?$('mh').after($('acts')):$('dt').after($('acts'));
-  $('jh').hidden=!plan.length;$('jh').textContent=st==='saved'?'How it works':'Your order journey';$('mh').hidden=!(pre&&P===1);$('edit').lastChild.textContent=pre?'Edit jersey':'Change jersey';
-  $('main').hidden=!(club||ORDERS&&((st==='saved'&&P<3)||(pre&&open)));$('main').textContent=club?'Customize my jersey':pre?'Pay now':open?'Order now':'Pre-order';
+  $('jh').hidden=!plan.length;$('jh').textContent=!s.mode||st==='saved'?'How it works':'Your order journey';$('mh').hidden=!(pre&&P===1);$('edit').lastChild.textContent=pre?'Edit jersey':'Change jersey';
+  $('main').hidden=!(club||ORDERS&&st==='saved'&&P<3);$('main').textContent=club?'Customize my jersey':pre?'Pay now':open?'Order now':'Reserve my jersey';
   $('edit').hidden=club||locked();$('cancel').hidden=!(pre&&P===1);
-  $('res').hidden=!ORDERS||P===3;$('save').className=ORDERS?'go line':'go';$('save').textContent=ORDERS?'Save for later':'Save my jersey';$('res').textContent=pre?'Update pre-order':open?'Order now':'Pre-order';$('save').hidden=pre;
+  $('res').hidden=!ORDERS||P===3;$('save').className=ORDERS?'go line':'go';$('save').textContent=ORDERS?'Save for later':'Save my jersey';$('res').textContent=pre?'Update reservation':open?'Order now':'Reserve my jersey';$('save').hidden=pre;
   if(s.joined)keep();
 }
-function keep(){try{localStorage.setItem('cevo-member',JSON.stringify({nick:s.nick,num:s.num,col:s.col,no:problem()?'':s.no,size:s.size,status:s.status}))}catch(e){}}
+function keep(){try{localStorage.setItem('cevo-member',JSON.stringify({nick:s.nick,num:s.num,col:s.col,no:problem()?'':s.no,size:s.size,status:s.status,key:s.key}))}catch(e){}}
 function kept(){try{const d=JSON.parse(localStorage.getItem('cevo-member'));if(!d||typeof d.nick!=='string'||banned(d.nick)||!COLOUR[d.col]||!/^(\d\d)?$/.test(d.no)||(d.size&&!SIZE[d.size]))return null;
-  const st=d.status==='saved'&&d.size?'saved':'';return{nick:d.nick.slice(0,16),num:Number(d.num)||0,col:d.col,no:d.no,size:d.size||'',status:st,step:st?'last':'make',mode:st,back:!!st,again:true,joined:true}}catch(e){return null}}
-function to(step,mode=''){s.step=step;if(!mode)s.back=false;s.mail=null;s.mode=mode;s.side=step==='make'?'front':'back';$('ok').checked=false;draw();scrollTo(0,0);const h=document.querySelector('[data-s='+step+'] h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}
+  const st=d.status==='saved'&&d.size?'saved':'';return{nick:d.nick.slice(0,16),num:Number(d.num)||0,key:typeof d.key==='string'?d.key:'',col:d.col,no:d.no,size:d.size||'',status:st,step:st?'last':'make',mode:st,back:!!st,again:true,joined:true}}catch(e){return null}}
+function to(step,mode=''){s.step=step;if(!mode)s.back=false;s.mail=null;s.mode=mode;$('e3').textContent=$('e4').textContent='';s.side=step==='make'?'front':'back';$('ok').checked=false;draw();scrollTo(0,0);const h=document.querySelector('[data-s='+step+'] h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}
 // Steps: go back to any earlier step, and forward as far as what is filled in allows.
 // Rules: change or cancel before 23 July, pay 23 to 30 July, unpaid orders are cancelled after that.
 const locked=()=>s.phase>1&&['reserved','paid'].includes(s.status);
@@ -233,6 +236,26 @@ let from=null;
 $('wrap').addEventListener('touchstart',e=>{const t=e.touches[0];from=e.touches.length===1&&!e.target.closest('input')&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY]:null},{passive:true});
 $('wrap').addEventListener('touchend',e=>{if(!from)return;const t=e.changedTouches[0],x=t.clientX-from[0],y=t.clientY-from[1];from=null;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))go(STEPS.indexOf(s.step)+(x<0?1:-1))},{passive:true});
 const finish=m=>{s.back=false;s.dirty=false;if(['saved','reserved','paid'].includes(m))s.status=m;if(m==='cancelled')s.status='saved';to('last',m)};
+// Orders: every save, pre-order and cancellation is stored first, and shown as done only when the server says so.
+const ask=async d=>(await fetch(ORDERS,{method:'POST',body:JSON.stringify(d)})).json();
+const take=j=>{if(j.email&&j.email!==s.email)s.email=j.email;Object.assign(s,{key:j.key,status:j.status,nick:j.nick,num:Number(j.member)||s.num,col:j.col,no:j.no,size:j.size,phase:j.phase,joined:true,dirty:false})};
+const WHY={exists:'This email already has a jersey. We have emailed you the link to it.',email:'Add a valid email.',nickname:'Pick another nickname in step 1.',number:'Pick another number.',locked:'The jersey is locked and can no longer be changed.',closed:'Ordering for Drop 001 has closed.',key:'We could not find that jersey. Try again.'};
+async function send(what){
+  if(!ORDERS){if(what==='saved')finish(what);return}
+  if(s.busy)return;
+  const say=x=>{$('e3').textContent=$('e4').textContent=x};
+  s.busy=true;say('Saving…');draw();let o;
+  try{o=await ask(what==='cancelled'?{action:'cancel',key:s.key}:{action:'submit',key:s.key,status:what,email:s.email,nick:s.nick,member:s.num?String(s.num).padStart(3,'0'):'',col:s.col,no:s.no,size:s.size,website:$('hp').value})}catch(e){o={}}
+  s.busy=false;
+  if(!o.ok||!o.jersey){if(o.code==='key')s.key='';say(WHY[o.code]||'Something went wrong. Nothing was changed. Try again.');draw();return}
+  say('');take(o.jersey);finish(what==='cancelled'?what:s.status)}
+// Links in the emails: ?k=KEY opens the jersey, &go=preorder opens the choice. Cancelling always takes a tap on the button.
+async function open_(){
+  const q=new URLSearchParams(location.search),k=ORDERS&&(q.get('k')||s.key);if(!k)return;
+  if(q.get('k'))history.replaceState(null,'','/');
+  let o;try{o=await ask({action:'load',key:k})}catch(e){o={}}
+  if(!o.ok||!o.jersey){if(q.get('k'))$('e1').textContent='We could not open your jersey. Try the link again.';return}
+  take(o.jersey);s.again=true;to('last',q.get('go')==='preorder'&&s.status==='saved'?'':s.status);s.back=!!s.mode;draw()}
 // Joining uses the real waitlist. The nickname goes with it, for the welcome email.
 $('f').onsubmit=async e=>{e.preventDefault();
   const email=$('email').value.trim(),btn=$('jb'),say=t=>$('e1').textContent=t;
@@ -256,12 +279,13 @@ $('nick').oninput=e=>{s.nick=e.target.value.trim();s.joined=false;$('e1').textCo
 $('email').oninput=()=>{s.joined=false;$('e1').textContent='';draw()};
 $('no-in').oninput=e=>{s.no=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=s.no;s.side='back';s.dirty=true;draw()};
 $('bk').onclick=()=>{s.side='back';draw()};$('fr').onclick=()=>{s.side='front';draw()};
-$('rev').onclick=review;$('ok').onchange=draw;$('res').onclick=()=>finish('reserved');$('save').onclick=()=>finish('saved');
-$('main').onclick=()=>s.mode==='club'?to('make'):s.status==='reserved'?finish('paid'):to('last');
-$('cancel').onclick=()=>finish('cancelled');
+$('rev').onclick=review;$('ok').onchange=draw;$('res').onclick=()=>send('reserved');$('save').onclick=()=>send('saved');
+$('main').onclick=()=>s.mode==='club'?to('make'):to('last');
+$('cancel').onclick=()=>send('cancelled');
 $('again').onclick=()=>{s=blank();try{localStorage.removeItem('cevo-member')}catch(e){}$('email').value='';draw();scrollTo(0,0)};
-if(TAKEN<100)$('left').textContent=100-TAKEN;else $('lead').textContent='Become a member.';
+const left=n=>{if(n<100)$('left').textContent=100-n;else $('lead').textContent='Become a member.'};left(TAKEN);
 Object.assign(s,kept());draw();
+fetch(API).then(r=>r.json()).then(d=>{if(d.count>0)left(d.count);if(d.jerseys)ORDERS=API}).catch(()=>{}).then(()=>{if(!ORDERS&&new URLSearchParams(location.search).get('k'))ORDERS=API;draw();open_()});
 }
 </script>
 </body>
