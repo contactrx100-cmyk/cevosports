@@ -122,7 +122,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <p class="mute" id="sl" style="font-size:16px;margin-bottom:-6px">Summary:</p>
 <dl id="sum"></dl>
 <style>.dates{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.dates div{border:2px solid var(--line);padding:14px 16px}.dates .op{background:#fff;color:#000;border-color:#fff}.dates small{display:block;font-weight:800;font-size:14px;color:var(--mute)}.dates .op small{color:#444}.dates b{display:block;font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.15;margin-top:4px}.dates .op b{font-size:27px}.dates p{grid-column:1/-1;font-weight:800}#choose .go{width:100%;max-width:380px}</style>
-<div class="dates" id="dates"><div class="op"><small id="dop">Pre-order opens</small><b>23 June 2027</b></div><div><small id="dcl">Closes</small><b>23 July 2027</b></div><p id="dleft"></p></div>
+<div class="dates" id="dates"><div class="op"><small id="dop">Pre-order opens</small><b>23 June 2027</b></div><div><small id="dcl">Closes</small><b>23 July 2027</b></div><p id="dleft"></p><button type="button" class="swap calb" data-cal style="grid-column:1/-1">Add to calendar</button></div>
 <div id="choose" style="display:grid;gap:20px">
 <label class="ok" id="okl"><input type="checkbox" id="ok"><span id="okt"></span></label>
 <p class="err" id="e3" role="alert" style="min-height:0"></p>
@@ -145,6 +145,10 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
 </section>
 </main></div>
 <dialog id="card" aria-labelledby="ch2"><h2 id="ch2">Share my jersey</h2><img id="shot" alt="" style="display:block;width:auto;max-width:100%;max-height:56svh;margin:18px auto 14px;border:2px solid var(--line)"><p id="hold" class="mute" role="status"></p><div class="row" style="margin-top:4px"><button type="button" class="go" id="sh"></button><button type="button" class="go line" id="cl">Copy link</button><button type="button" class="alt" id="cx" style="margin-top:26px">Close</button></div></dialog>
+<dialog id="cal" aria-labelledby="calh"><h2 id="calh">Add to calendar</h2>
+<p style="margin-top:16px;font-size:19px"><strong>Pre-order opens 23 June 2027</strong></p><p class="mute">Which calendar do you use?</p>
+<div style="display:grid;gap:10px;margin-top:18px"><a class="go" href="/drop001.ics" style="margin:0;text-decoration:none">Apple or Outlook</a><a class="go" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cevosports%20Drop%20001%3A%20pre-order%20opens&amp;dates=20270623/20270624&amp;details=Pre-order%20your%20club%20jersey%20at%20https%3A//cevosports.com.%20Pre-order%20closes%2023%20July%202027." target="_blank" rel="noopener" style="margin:0;text-decoration:none">Google Calendar</a></div>
+<button type="button" class="alt" id="calx" style="margin-top:14px">Close</button></dialog>
 <dialog id="guide" aria-labelledby="gh"><h2 id="gh">Size guide</h2>
 <h3>How it fits</h3><p>The club jersey has a boxy fit: wide in the body, with room to move. Pick the size you normally wear in a T-shirt.</p>
 <h3>Between two sizes?</h3><p>Take the smaller one for a closer fit, or the larger one for a loose fit.</p>
@@ -156,6 +160,7 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
     <span class="cdl" id="cdl">Drop 001, the club jersey, opens in</span>
     <span><b id="cd-d">000</b><small>d</small></span><span><b id="cd-h">00</b><small>h</small></span><span><b id="cd-m">00</b><small>m</small></span><span><b id="cd-s">00</b><small>s</small></span>
   </div>
+  <button type="button" class="alt" data-cal style="font-weight:800">Add to calendar</button>
   <div class="small">Opens 23 June 2027 · Closes 23 July 2027 · <a href="/privacy">Privacy</a></div>
 </footer>
 <script>
@@ -254,6 +259,7 @@ function draw(){
     paid:'Thank you. Your payment is received, and the jersey is yours. We email you when something happens.',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
   // Right after saving. The email is only mentioned when the server has saved the design and sends it.
   $('ty').hidden=!thanks;$('tm').replaceChildren(...(ORDERS&&s.key?['We have sent an email to ',el('strong',{textContent:s.email}),' with your design. Not there? Check your spam folder.']:['Your design is saved on this device only. Come back here on this device when pre-order opens.']));
+  all('[data-cal]').forEach(b=>b.hidden=P!==1);all('footer [data-cal]')[0].hidden=P!==1||$('cd').hidden;
   $('okl').hidden=!open;$('dates').hidden=club||buy;$('dop').textContent=P===1?'Pre-order opens':'Pre-order opened';$('dcl').textContent=P===3?'Closed':'Closes';
   const lefts=n=>n<1?'less than a day':n+(n===1?' day':' days'),until=e=>Math.floor((e-Date.now())/864e5);$('dleft').textContent=P===1?'Opens in '+lefts(until(Date.UTC(2027,5,22,22)))+'.':P===2?'Open now. Closes in '+lefts(until(Date.UTC(2027,6,23,22)))+'.':'Pre-order for Drop 001 has closed.';
   $('resbox').hidden=P===3;$('res').textContent=open?'Pre-order and pay':'Pre-order opens 23 June';$('save').className=open?'go line':'go';
@@ -375,6 +381,7 @@ const link=()=>location.origin+'/?jersey='+s.col+(s.no?'-'+s.no:'')+(s.nick?'&by
 $('cl').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('hold').textContent='Link copied.'}catch(e){$('hold').textContent=link()}};
 $('cx').onclick=()=>$('card').close();
 addEventListener('scroll',()=>$('wrap').classList.toggle('mini',scrollY>110),{passive:true});
+all('[data-cal]').forEach(b=>b.onclick=()=>$('cal').showModal());$('calx').onclick=()=>$('cal').close();$('cal').onclick=e=>{if(e.target===$('cal'))$('cal').close()};
 $('sg').onclick=()=>$('guide').showModal();$('gx').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close()};$('save').onclick=()=>send(false);
 $('land').onchange=e=>{s.land=e.target.value;s.dirty=true;draw()};
 $('main').onclick=()=>s.mode==='shipped'?location.assign(s.track):s.mode==='club'?to('make'):to('last');
