@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cevosports – Join the Club</title>
-<meta name="description" content="100 Gold spots. Join the club.">
+<meta name="description" content="Become one of the first 100 members. Pursuit of greatness.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -14,50 +14,61 @@
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight-latin-900-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:#fff;font:500 16px/1.4 'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.page{min-height:100svh;max-width:1200px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:64px}
+:root{color-scheme:dark;--blue:#4F6FE8;--orange:#FF6A00;--mute:#a3a3a3}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:#000;color:#fff;font:500 16px/1.45 'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.page{min-height:100svh;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:28px}
 .logo{height:24px;width:auto;display:block}
-h1{font-weight:900;font-style:italic;font-size:clamp(60px,12vw,164px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase;padding-left:.02em;-webkit-text-stroke:.018em #fff;paint-order:stroke fill}
-h1 i{font-style:italic;color:#4F6FE8;-webkit-text-stroke-color:#4F6FE8}
-.gold,.k.gold,.n.gold{color:#D4AF37}
-.sub{margin-top:20px;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
-.sub b{color:#fff;font-weight:800}
-form{margin-top:40px;display:flex;flex-wrap:wrap;gap:0;max-width:560px}
-input{flex:1 1 240px;min-width:0;background:transparent;border:0;border-bottom:1px solid #444;border-radius:0;color:#fff;font:inherit;font-size:18px;padding:14px 0;outline:none}
-input::placeholder{color:#777}
-input:focus{border-bottom-color:#fff}
-button{background:#fff;color:#000;border:0;border-radius:0;font:800 14px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;cursor:pointer;display:inline-flex;gap:20px;align-items:center}
-button:disabled{opacity:.4}
-.err{flex-basis:100%;font-size:13px;min-height:18px;margin-top:10px}
-.small{font-size:12px;color:#666}.small a{color:#666}
-#done{display:none;margin-top:40px}.k{font-size:12px;color:#4F6FE8;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.n{font-weight:900;font-size:clamp(72px,12vw,128px);letter-spacing:-.05em;line-height:1;margin:8px 0 12px;font-variant-numeric:tabular-nums}
-.t{font-size:20px;font-weight:800}.s{font-size:14px;color:#8a8a8a;margin-top:4px}
-.cd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-.cdl{flex-basis:100%;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
-.cd b{font-weight:900;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.cd small{font-weight:800;font-size:12px;color:#8a8a8a;margin-left:2px;text-transform:uppercase}
-@media(max-width:600px){button{width:100%;justify-content:space-between;margin-top:16px}}
+#who{font-weight:900;font-size:19px;overflow-wrap:anywhere}
+.steps{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps li{border-top:4px solid #333;padding-top:10px;color:#8d8d8d;font-weight:800}.steps span{font-weight:500}
+.steps .now{border-color:var(--blue);color:#fff}.steps .past{border-color:#fff;color:#fff}
+main{flex:1;display:grid;align-content:center;padding:44px clamp(0px,3.5vw,44px)}
+section{display:grid;gap:16px;max-width:1100px}
+h1,h2{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.025em;line-height:.9;text-wrap:balance;overflow-wrap:anywhere;padding-left:.02em}
+h1{font-size:clamp(60px,12vw,164px);-webkit-text-stroke:.018em #fff;paint-order:stroke fill}h1 i{color:var(--blue);-webkit-text-stroke-color:var(--blue)}
+h2{font-size:clamp(44px,8vw,104px)}h2 i{color:var(--blue)}
+.lead{font-size:19px;font-weight:800}.lead b,.hot{color:var(--orange);font-weight:900}
+form{display:flex;flex-wrap:wrap;gap:12px;max-width:560px;margin-top:12px}
+input{flex:1 1 200px;background:none;border:0;border-bottom:2px solid #666;border-radius:0;color:#fff;font:inherit;font-size:19px;padding:12px 0}input.wide{flex-basis:100%}input::placeholder{color:#8d8d8d}
+button{background:#fff;color:#000;border:0;border-radius:0;font:800 17px 'Inter Tight',system-ui,sans-serif;padding:16px 24px;min-height:44px;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.err{flex-basis:100%;min-height:24px;color:#ff9b8f}
+.slogan{font-weight:900;font-style:italic;font-size:clamp(25px,3.4vw,44px);letter-spacing:-.035em;line-height:1.1;display:flex;align-items:center;gap:.32em}.slogan svg{width:.95em;height:.95em;flex:none}
+.by{font-weight:900;font-style:italic;font-size:clamp(18px,2vw,26px);letter-spacing:-.025em;line-height:1.1;color:var(--blue);margin-top:-6px}
+#num{font-weight:900;font-size:22px}#done p{font-size:19px;max-width:34em}
+footer{padding:0 clamp(0px,3.5vw,44px)}
+.cd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}.cdl{flex-basis:100%;font-weight:800;font-size:14px;color:var(--mute)}
+.cd b{font-weight:900;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cd small{font-weight:800;font-size:13px;color:var(--mute);margin-left:2px}
+.small{font-size:14px;color:var(--mute)}.small a{color:inherit}
 </style>
 </head>
 <body>
 <div class="page">
-<header><a href="/" aria-label="Cevosports"><svg class="logo" viewBox="38 -1132 5170 1156" role="img" aria-label="cevo."><path d="M616 20Q434 20 304.5 -52.5Q175 -125 106.5 -254.5Q38 -384 38 -556Q38 -728 106.5 -857.5Q175 -987 304.5 -1059.5Q434 -1132 616 -1132Q781 -1132 901.0 -1072.5Q1021 -1013 1087.0 -905.5Q1153 -798 1154 -652H782Q777 -711 756.0 -751.0Q735 -791 701.0 -811.5Q667 -832 622 -832Q569 -832 530.0 -802.0Q491 -772 469.5 -711.0Q448 -650 448 -558Q448 -467 469.5 -405.0Q491 -343 530.0 -311.5Q569 -280 622 -280Q688 -280 731.5 -329.0Q775 -378 782 -466H1154Q1152 -318 1086.5 -208.5Q1021 -99 901.5 -39.5Q782 20 616 20Z" fill="#fff"/><path d="M1763.04 20Q1584.04 20 1454.54 -48.5Q1325.04 -117 1256.04 -246.0Q1187.04 -375 1187.04 -556Q1187.04 -729 1256.54 -858.5Q1326.04 -988 1453.04 -1060.0Q1580.04 -1132 1753.04 -1132Q1880.04 -1132 1982.54 -1092.5Q2085.04 -1053 2158.04 -978.5Q2231.04 -904 2270.04 -798.0Q2309.04 -692 2309.04 -558V-466H1311.04V-686H2121.04L1933.04 -640Q1933.04 -708 1913.04 -754.5Q1893.04 -801 1854.04 -825.5Q1815.04 -850 1757.04 -850Q1699.04 -850 1660.04 -825.5Q1621.04 -801 1601.04 -754.5Q1581.04 -708 1581.04 -640V-480Q1581.04 -414 1604.54 -365.0Q1628.04 -316 1671.04 -289.0Q1714.04 -262 1771.04 -262Q1812.04 -262 1845.54 -273.5Q1879.04 -285 1903.04 -307.0Q1927.04 -329 1939.04 -360H2305.04Q2286.04 -244 2216.54 -158.5Q2147.04 -73 2032.54 -26.5Q1918.04 20 1763.04 20Z" fill="#fff"/><path d="M3506.08 -1118 3130.08 0H2664.08L2290.08 -1118H2712.08L2898.08 -378H2910.08L3090.08 -1118Z" fill="#fff"/><path d="M4069.12 20Q3887.12 20 3757.62 -52.5Q3628.12 -125 3559.62 -254.5Q3491.12 -384 3491.12 -556Q3491.12 -728 3559.62 -857.5Q3628.12 -987 3757.62 -1059.5Q3887.12 -1132 4069.12 -1132Q4251.12 -1132 4380.62 -1059.5Q4510.12 -987 4578.62 -857.5Q4647.12 -728 4647.12 -556Q4647.12 -384 4578.62 -254.5Q4510.12 -125 4380.62 -52.5Q4251.12 20 4069.12 20ZM4071.12 -280Q4123.12 -280 4160.12 -313.0Q4197.12 -346 4217.12 -408.5Q4237.12 -471 4237.12 -558Q4237.12 -646 4217.12 -707.0Q4197.12 -768 4160.12 -800.0Q4123.12 -832 4071.12 -832Q4018.12 -832 3979.62 -800.0Q3941.12 -768 3921.12 -707.0Q3901.12 -646 3901.12 -558Q3901.12 -471 3921.12 -408.5Q3941.12 -346 3979.62 -313.0Q4018.12 -280 4071.12 -280Z" fill="#fff"/><path d="M5002.16 24Q4914.16 24 4855.16 -34.0Q4796.16 -92 4796.16 -179Q4796.16 -266 4855.16 -324.0Q4914.16 -382 5002.16 -382Q5090.16 -382 5149.16 -324.0Q5208.16 -266 5208.16 -179Q5208.16 -92 5149.16 -34.0Q5090.16 24 5002.16 24Z" fill="#4F6FE8"/></svg></a></header>
+<header><a href="/" aria-label="Cevosports"><svg class="logo" viewBox="38 -1132 5170 1156" role="img" aria-label="cevo."><path d="M616 20Q434 20 304.5 -52.5Q175 -125 106.5 -254.5Q38 -384 38 -556Q38 -728 106.5 -857.5Q175 -987 304.5 -1059.5Q434 -1132 616 -1132Q781 -1132 901.0 -1072.5Q1021 -1013 1087.0 -905.5Q1153 -798 1154 -652H782Q777 -711 756.0 -751.0Q735 -791 701.0 -811.5Q667 -832 622 -832Q569 -832 530.0 -802.0Q491 -772 469.5 -711.0Q448 -650 448 -558Q448 -467 469.5 -405.0Q491 -343 530.0 -311.5Q569 -280 622 -280Q688 -280 731.5 -329.0Q775 -378 782 -466H1154Q1152 -318 1086.5 -208.5Q1021 -99 901.5 -39.5Q782 20 616 20Z" fill="#fff"/><path d="M1763.04 20Q1584.04 20 1454.54 -48.5Q1325.04 -117 1256.04 -246.0Q1187.04 -375 1187.04 -556Q1187.04 -729 1256.54 -858.5Q1326.04 -988 1453.04 -1060.0Q1580.04 -1132 1753.04 -1132Q1880.04 -1132 1982.54 -1092.5Q2085.04 -1053 2158.04 -978.5Q2231.04 -904 2270.04 -798.0Q2309.04 -692 2309.04 -558V-466H1311.04V-686H2121.04L1933.04 -640Q1933.04 -708 1913.04 -754.5Q1893.04 -801 1854.04 -825.5Q1815.04 -850 1757.04 -850Q1699.04 -850 1660.04 -825.5Q1621.04 -801 1601.04 -754.5Q1581.04 -708 1581.04 -640V-480Q1581.04 -414 1604.54 -365.0Q1628.04 -316 1671.04 -289.0Q1714.04 -262 1771.04 -262Q1812.04 -262 1845.54 -273.5Q1879.04 -285 1903.04 -307.0Q1927.04 -329 1939.04 -360H2305.04Q2286.04 -244 2216.54 -158.5Q2147.04 -73 2032.54 -26.5Q1918.04 20 1763.04 20Z" fill="#fff"/><path d="M3506.08 -1118 3130.08 0H2664.08L2290.08 -1118H2712.08L2898.08 -378H2910.08L3090.08 -1118Z" fill="#fff"/><path d="M4069.12 20Q3887.12 20 3757.62 -52.5Q3628.12 -125 3559.62 -254.5Q3491.12 -384 3491.12 -556Q3491.12 -728 3559.62 -857.5Q3628.12 -987 3757.62 -1059.5Q3887.12 -1132 4069.12 -1132Q4251.12 -1132 4380.62 -1059.5Q4510.12 -987 4578.62 -857.5Q4647.12 -728 4647.12 -556Q4647.12 -384 4578.62 -254.5Q4510.12 -125 4380.62 -52.5Q4251.12 20 4069.12 20ZM4071.12 -280Q4123.12 -280 4160.12 -313.0Q4197.12 -346 4217.12 -408.5Q4237.12 -471 4237.12 -558Q4237.12 -646 4217.12 -707.0Q4197.12 -768 4160.12 -800.0Q4123.12 -832 4071.12 -832Q4018.12 -832 3979.62 -800.0Q3941.12 -768 3921.12 -707.0Q3901.12 -646 3901.12 -558Q3901.12 -471 3921.12 -408.5Q3941.12 -346 3979.62 -313.0Q4018.12 -280 4071.12 -280Z" fill="#fff"/><path d="M5002.16 24Q4914.16 24 4855.16 -34.0Q4796.16 -92 4796.16 -179Q4796.16 -266 4855.16 -324.0Q4914.16 -382 5002.16 -382Q5090.16 -382 5149.16 -324.0Q5208.16 -266 5208.16 -179Q5208.16 -92 5149.16 -34.0Q5090.16 24 5002.16 24Z" fill="#4F6FE8"/></svg></a><span id="who"></span></header>
+<ol class="steps"><li class="now" id="s1" aria-current="step">1. Join</li><li>2. Customize <span>(soon)</span></li><li>3. Pre-order <span>(soon)</span></li></ol>
 <main>
-  <h1>Join the<br>club<i>.</i></h1>
-  <p class="sub"><b id="left">63</b> of 100 <span class="gold">Gold</span> spots left<span id="bar" hidden></span></p>
+<section id="join">
+  <h1>Join the club<i>.</i></h1>
+  <p class="lead" id="lead">Become one of the first 100 members. <b><span id="left">63</span> left.</b></p>
   <form id="f" novalidate>
-    <input type="email" id="email" placeholder="Email" autocomplete="email" inputmode="email" required aria-label="Email">
+    <input class="wide" type="email" id="email" placeholder="Email" autocomplete="email" inputmode="email" required aria-label="Email" aria-describedby="err">
     <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button id="go" type="submit">Join <span aria-hidden="true">→</span></button>
-    <div class="err" id="err"></div>
+    <input type="text" id="nick" maxlength="16" placeholder="Nickname (optional)" autocomplete="nickname" aria-label="Nickname, optional">
+    <button id="go" type="submit">Join</button>
+    <div class="err" id="err" role="alert"></div>
   </form>
-  <div id="done">
-    <div class="k" id="k">Member</div>
-    <div class="n" id="n">#</div>
-    <div class="t">Welcome to the club.</div>
-    <div class="s" id="mail">Check your inbox.</div>
-  </div>
+  <p class="slogan">pursuit of <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62.1 1.5L68.0 34.9L99.9 46.5L69.9 62.5L68.7 96.4L44.3 72.8L11.7 82.1L26.6 51.6L7.6 23.5L41.2 28.2Z" fill="#4F6FE8"/></svg> greatness</p>
+  <p class="by">- cevosports</p>
+</section>
+<section id="done" hidden>
+  <h2 id="hi" tabindex="-1" style="outline:none"></h2>
+  <p id="numline"><span id="num" class="hot"></span> is your member number.</p>
+  <p id="mail">Check your inbox.</p>
+  <p>Our first product, the club jersey, launches in Drop 001 on <strong>23 July 2027</strong>. You can customize yours here soon.</p>
+</section>
 </main>
 <footer>
   <div class="cd" aria-label="Countdown to Drop 001, 23 July 2027">
@@ -76,39 +87,40 @@ function tick(){var x=Math.max(0,T-Date.now()),s=Math.floor(x/1000);
 document.getElementById('cd-d').textContent=p(Math.floor(s/86400),3);document.getElementById('cd-h').textContent=p(Math.floor(s%86400/3600),2);
 document.getElementById('cd-m').textContent=p(Math.floor(s%3600/60),2);document.getElementById('cd-s').textContent=p(s%60,2);}
 tick();setInterval(tick,1000);})();
-(function(){var l=Math.max(0,100-TAKEN);document.getElementById('left').textContent=l;document.getElementById('bar').style.width=Math.min(100,TAKEN)+'%';})();
+var $ = function (i) { return document.getElementById(i); };
+if (TAKEN < 100) $('left').textContent = 100 - TAKEN; else $('lead').textContent = 'Become a member.';
+// Nickname filter, Norwegian and English. The lists are only encoded to keep the words out of plain view.
+// PART is blocked anywhere in a name, WHOLE only as a word of its own. 
+const PART=atob('ZnVjayBzaGl0IGN1bnQgYml0Y2ggbmlnZ2VyIG5pZ2dhIGZhZ2dvdCByZXRhcmQgd2hvcmUgc2x1dCBwdXNzeSBhc3Nob2xlIGJhc3RhcmQgcG9ybiBoaXRsZXIgbmF6aSBoZWlsaGl0IHNpZWdoZWlsIGhvbG9jYXVzdCByYXBpc3QgcGVkb2ZpbCBwZWRvcGhpbCBwYWVkb3BoaWwgd2Fua2VyIHRyYW5ueSBraWtlIGZpdHRlIG5lZ2VyIHN2YXJ0aW5nIHBha2tpcyBqYWV2bGEgZmFlbiBoZWx2ZXRlIHZvbGR0ZWt0IHZvbGR0YSBkcml0dHNla2sgdGlzcGVyIGpvZGVzdmluIHRlcnJvcmlzdCBjZXZvc3BvcnRz').split(' '), WHOLE=atob('a2trIGlzaXMgc3Mgc2V4IHJhcGUgY3VtIGRpY2sgY29jayBwZW5pcyBmYWcgZ29vayBzcGljIGNoaW5rIHBha2kgbmVncm8gaG9yZSBob3JlciBzb3BlciBob21zZSB0aXNwZSBrdWsgcGlrayBqb2RlIGhlaWwgZnVocmVyIGFkb2xmIGNldm8gYWRtaW4gb2ZmaWNpYWwgbW9kZXJhdG9yIGRyaXR0IGFzcyBhbmFsIHB1bGUga251bGxlIGlkaW90IGt1a2s=').split(' ');
+const plain=t=>t.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').normalize('NFKD').replace(/[0134579@$!|]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',9:'g','@':'a','$':'s','!':'i','|':'i'})[c]);
+const banned=name=>{const words=plain(name).split(/[^a-z]+/).filter(Boolean), all1=words.join(''), two=all1.replace(/(.)\1{2,}/g,'$1$1'), one=all1.replace(/(.)\1+/g,'$1');
+  return PART.some(w=>two.includes(w)||(!/(.)\1/.test(w)&&one.includes(w)))||WHOLE.some(w=>words.includes(w)||all1===w||(!/(.)\1/.test(w)&&one===w))};
 var API = 'https://script.google.com/macros/s/AKfycbxMQEfqvAUdDhcBYq2XZXuCiNClxlY61XqAvPqdJy-t6njiA5pB15nf94_tN4kYCh9kgw/exec';
-var f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err');
 var loaded = Date.now();
-f.addEventListener('submit', function (e) {
+function welcome(num, again) {
+  var nick = $('nick').value.trim(), id = num ? '#' + String(num).padStart(3, '0') : '';
+  $('hi').textContent = (again ? 'Welcome back' : 'Welcome to the club') + (nick || id ? ': ' + (nick || id) : '');
+  $('hi').appendChild(Object.assign(document.createElement('i'), { textContent: '.' }));
+  $('who').textContent = nick || id;
+  $('num').textContent = id; $('numline').hidden = !id;
+  $('mail').hidden = again || !id;
+  $('join').hidden = true; $('done').hidden = false;
+  $('s1').className = 'past'; $('s1').removeAttribute('aria-current');
+  scrollTo(0, 0); $('hi').focus({ preventScroll: true });
+}
+$('f').addEventListener('submit', function (e) {
   e.preventDefault();
-  var email = document.getElementById('email').value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Add a valid email.'; return; }
+  var email = $('email').value.trim(), err = $('err'), go = $('go');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Add a valid email.'; $('email').focus(); return; }
+  if (banned($('nick').value.trim())) { err.textContent = 'Pick another nickname.'; $('nick').focus(); return; }
   err.textContent = ''; go.disabled = true; go.textContent = 'Joining…';
   // Spam trap: bots fill the hidden field or submit instantly. Show success, save nothing.
-  if (document.getElementById('website').value || Date.now() - loaded < 2000) {
-    setTimeout(function () {
-      document.getElementById('n').textContent = '#';
-      document.getElementById('mail').style.display = 'none';
-      f.style.display = 'none';
-      document.getElementById('done').style.display = 'block';
-    }, 800);
-    return;
-  }
-  fetch(API, { method: 'POST', body: JSON.stringify({ email: email, t: Date.now() - loaded, hp: document.getElementById('website').value }) })
+  if ($('website').value || Date.now() - loaded < 2000) { setTimeout(function () { welcome(0, false); }, 800); return; }
+  // The nickname is only used on this page. It is not sent or saved.
+  fetch(API, { method: 'POST', body: JSON.stringify({ email: email, t: Date.now() - loaded, hp: $('website').value }) })
     .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (!d.ok) throw new Error(d.error || 'x');
-      document.getElementById('n').textContent = '#' + String(d.num).padStart(3, '0');
-      if (!d.again && d.num <= 100) { var k = document.getElementById('k'); k.textContent = 'Gold member'; k.className = 'k gold'; document.getElementById('n').className = 'n gold'; }
-      if (d.again) { document.getElementById('k').textContent = 'Already a member'; document.getElementById('mail').style.display = 'none'; }
-      f.style.display = 'none';
-      document.getElementById('done').style.display = 'block';
-    })
-    .catch(function () {
-      err.textContent = 'Something went wrong. Try again.';
-      go.disabled = false; go.innerHTML = 'Join <span aria-hidden="true">→</span>';
-    });
+    .then(function (d) { if (!d.ok) throw new Error(d.error || 'x'); welcome(d.num, !!d.again); })
+    .catch(function () { err.textContent = 'Something went wrong. Try again.'; go.disabled = false; go.textContent = 'Join'; });
 });
 </script>
 </body>
