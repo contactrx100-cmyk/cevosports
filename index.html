@@ -84,7 +84,7 @@ h1{font-size:clamp(64px,12vw,164px)}
 </style>
 <h1>Join the club<span class="dot">.</span></h1>
 <p style="font-size:min(19px,4.15vw);white-space:nowrap"><strong id="lead">Become one of the first 100 members. <span style="color:#FF6A00;font-weight:900"><span id="left">61</span> left.</span></strong></p>
-<form class="mail" id="f" novalidate><input id="email" name="email" class="wide" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Email" autocomplete="email" aria-label="Email"><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="hp" name="hp" tabindex="-1" autocomplete="off"></label></div><input id="nick" name="nickname" type="text" maxlength="16" placeholder="Nickname (optional)" autocomplete="nickname" aria-label="Nickname, optional"><button class="go" id="jb">Join</button></form>
+<form class="mail" id="f" novalidate><input id="email" name="email" class="wide" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Email (required)" autocomplete="email" aria-label="Email, required" required><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty <input type="text" id="hp" name="hp" tabindex="-1" autocomplete="off"></label></div><input id="nick" name="nickname" type="text" maxlength="16" placeholder="Nickname (optional)" autocomplete="nickname" aria-label="Nickname, optional"><button class="go" id="jb">Join</button></form>
 <p class="err" id="e1" role="alert"></p>
 <p class="mute" style="font-size:15px">Free to join. We email you about the club. Unsubscribe any time.</p>
 <p class="slogan">pursuit of <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62.1 1.5L68.0 34.9L99.9 46.5L69.9 62.5L68.7 96.4L44.3 72.8L11.7 82.1L26.6 51.6L7.6 23.5L41.2 28.2Z" fill="#4F6FE8"/></svg> greatness</p>
@@ -111,7 +111,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <fieldset><legend>Colour</legend><div class="opt" id="col"></div></fieldset>
 <fieldset><legend>Number on the back <span style="font-weight:500">(optional)</span></legend><div class="digits"><input id="no-in" inputmode="numeric" maxlength="2" placeholder="00" autocomplete="off" aria-label="Two digits, 00 to 99" aria-describedby="no-msg"><p id="no-msg" aria-live="polite"></p></div></fieldset>
 <fieldset><legend>Size</legend><div class="opt" id="size"></div><p class="mute" id="fit" style="font-size:15px"></p><button type="button" class="alt" id="sg" style="align-self:start;justify-self:start">Size guide</button></fieldset>
-<fieldset><legend>Country</legend><select id="land" aria-label="Country" autocomplete="country"><option value="">Choose country</option></select><p class="mute" style="font-size:15px">Where should we ship it?</p></fieldset>
+<fieldset><legend>Country</legend><select id="land" aria-label="Country" autocomplete="country"><option value="">Choose country</option></select><p class="mute" style="font-size:15px">So we can show you the right price with shipping.</p></fieldset>
 <div class="row"><button class="go" id="rev">Next</button><button class="alt" data-go="club">Skip for now</button></div>
 </section>
 <section data-s="last" hidden>
