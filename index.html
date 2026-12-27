@@ -20,7 +20,7 @@ html,body{background:#000;color:#fff;font:500 16px/1.4 'Inter Tight',system-ui,s
 .logo{height:24px;width:auto;display:block}
 h1{font-weight:900;font-style:italic;font-size:clamp(60px,12vw,164px);line-height:.88;letter-spacing:-.03em;text-transform:uppercase;padding-left:.02em;-webkit-text-stroke:.018em #fff;paint-order:stroke fill}
 h1 i{font-style:italic;color:#4F6FE8;-webkit-text-stroke-color:#4F6FE8}
-.gold{color:#D4AF37}
+.gold,.k.gold,.n.gold{color:#D4AF37}
 .sub{margin-top:20px;font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a8a}
 .sub b{color:#fff;font-weight:800}
 form{margin-top:40px;display:flex;flex-wrap:wrap;gap:0;max-width:560px}
@@ -100,7 +100,7 @@ f.addEventListener('submit', function (e) {
     .then(function (d) {
       if (!d.ok) throw new Error(d.error || 'x');
       document.getElementById('n').textContent = '#' + String(d.num).padStart(3, '0');
-      if (!d.again && d.num <= 100) document.getElementById('k').textContent = 'Gold member';
+      if (!d.again && d.num <= 100) { var k = document.getElementById('k'); k.textContent = 'Gold member'; k.className = 'k gold'; document.getElementById('n').className = 'n gold'; }
       if (d.again) { document.getElementById('k').textContent = 'Already a member'; document.getElementById('mail').style.display = 'none'; }
       f.style.display = 'none';
       document.getElementById('done').style.display = 'block';
