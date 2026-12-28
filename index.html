@@ -242,7 +242,7 @@ function draw(){
   all('#col button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.col));all('#size button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.size));
   
   $('who').textContent=s.step==='join'||G?'':who();$('who').style.color=s.nick?'var(--blue)':'#FF6A00';$('hey').textContent=who()?': '+who():'';$('wel').textContent=s.again?'Welcome back':'Welcome to the club';$('inbox').hidden=s.again||!s.num;$('cd').hidden=s.step!=='join'&&!G;$('hey').style.color='';if(who())$('hey').replaceChildren(': ',el('span',{textContent:who(),style:'color:'+(s.nick?'var(--blue)':'#FF6A00')}));if($('nick').value.trim()!==s.nick)$('nick').value=s.nick;if(s.joined&&$('email').value.trim()!==s.email)$('email').value=s.email;
-  $('mem').textContent=s.nick?member():'';$('kind').parentNode.hidden=!s.num;$('kind').textContent=s.nick?'is your member number.':'This is your member number.';
+  $('mem').textContent=member();$('kind').parentNode.hidden=!s.num;$('kind').textContent='is your member number.';
   if($('no-in').value!==s.no)$('no-in').value=s.no;
   const p=problem();$('no-msg').textContent=p||(s.no?'Looks good.':'Any number from 00 to 99. Leave it empty for no number.');
   $('fit').textContent='Boxy fit. Take your normal T-shirt size.';
