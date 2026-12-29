@@ -248,7 +248,7 @@ function draw(){
   const p=problem();$('no-msg').textContent=p||(s.no?'Looks good.':'Any number from 00 to 99. Leave it empty for no number.');
   $('fit').textContent='Boxy fit. Take your normal T-shirt size.';
   $('land').value=s.land;$('rev').disabled=!!p||!s.size||!s.land;$('when').textContent=s.phase===1?'Now design your club jersey. It is free to save, and you can change it until you pre-order.':s.phase===2?'Now design your club jersey. Pre-order is open until 23 July 2027.':'Pre-order for the club jersey has closed. You can still save a design.';$('res').disabled=s.phase!==2||!ORDERS||s.busy||!s.email||s.mail!==null;$('save').disabled=s.busy||!!ORDERS&&(!s.email||s.mail!==null);
-  $('okt').textContent=s.no?'My number and size are correct. The jersey is made just for me.':'My size is correct, and I want no number.';
+  $('okt').textContent=s.no?'My number and size are correct.':'My size is correct, and I want no number.';
   const club=s.mode==='club';
   $('choose').hidden=!!s.mode;$('after').hidden=!s.mode;$('sum').hidden=club;list($('sum'),rows());
   const st=club?'club':s.status, P=s.phase, open=P===2, buy=BUYER.includes(st), soft=P===1&&!club&&!buy;
