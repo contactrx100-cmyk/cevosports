@@ -118,7 +118,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <p id="pm" role="status" style="margin-top:18px;font-weight:800"></p></div></div>
 <div id="ty" role="status" style="display:grid;gap:14px;margin-bottom:8px"><p style="font-size:19px"><strong>For joining the club and designing your jersey.</strong></p><p id="tm" style="border-left:4px solid var(--blue);padding:4px 0 4px 14px;overflow-wrap:anywhere"></p></div>
 <p id="sl" style="font-weight:900;font-size:22px;letter-spacing:-.02em;color:#fff">Summary:</p>
-<dl id="sum"></dl>
+<p class="mute" id="si" hidden>Your order details and membership information.</p><dl id="sum"></dl><p class="bdg" id="bdg" hidden>One of the first 100 members</p>
 <style>.dates{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.dates div{border:2px solid var(--line);padding:14px 16px}.dates .op{background:#fff;color:#000;border-color:#fff}.dates small{display:block;font-weight:800;font-size:14px;color:var(--mute)}.dates .op small{color:#444}.dates b{display:block;font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.15;margin-top:4px}.dates .op b{font-size:27px}.dates p{grid-column:1/-1;font-weight:800}#choose .go{width:100%;max-width:380px}</style>
 <div class="dates" id="dates"><div class="op"><small id="dop">Pre-order opens</small><b>23 June 2027</b></div><div><small id="dcl">Closes</small><b>23 July 2027</b></div><p id="dleft"></p><button type="button" class="swap calb" data-cal style="grid-column:1/-1">Add to calendar</button></div>
 <div id="choose" style="display:grid;gap:20px">
@@ -128,16 +128,16 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <div id="savebox"><button class="go line" id="save">Save my design</button></div>
 <button class="swap" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Edit jersey</button>
 </div>
-<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p><div id="live" class="row" style="gap:4px 18px"><span class="mute"><span aria-hidden="true" class="beat">●</span> Live status · updated <span id="seen"></span></span><button type="button" class="alt" id="copy">Copy my private link</button></div><p class="err" id="e4" role="alert" style="min-height:0"></p>
-<style>.beat{color:var(--blue);animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{opacity:.15}}h3{font-weight:900;font-size:22px;letter-spacing:-.02em}
+<div id="after" style="display:grid;gap:20px"><div id="dt" class="jt" role="status"></div><div id="shi" class="jt" hidden><h3 class="sec">Share your jersey</h3><p class="lead">Make it yours. Share the journey.</p><p>Every jersey has a story. Share yours with friends, training partners and the people who push you to become better.</p><p>Show them what you're working towards. Let them be part of the journey.</p></div><div id="live" class="row" style="gap:4px 18px"><span class="mute"><span aria-hidden="true" class="beat">●</span> Live status · updated <span id="seen"></span></span><button type="button" class="alt" id="copy">Copy my private link</button></div><p class="err" id="e4" role="alert" style="min-height:0"></p>
+<style>.sec{font-weight:900!important;font-style:italic;text-transform:uppercase;font-size:30px!important;line-height:1;letter-spacing:-.025em!important;margin-top:28px}.lead{font-weight:900;font-size:21px;line-height:1.25;letter-spacing:-.02em}.bdg{justify-self:start;border:2px solid var(--blue);padding:9px 14px;font-weight:900;font-size:15px;text-transform:uppercase}.jt{display:grid;gap:12px}.beat{color:var(--blue);animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{opacity:.15}}h3{font-weight:900;font-size:22px;letter-spacing:-.02em}
 details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;border-top:2px solid var(--line)}details[open] summary{margin-bottom:14px}
 .next{list-style:none;padding:0;display:grid}.next li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding-bottom:22px;position:relative}.next li:last-child{padding-bottom:0}
 .next li:not(:last-child)::before{content:'';position:absolute;left:14px;top:32px;bottom:0;width:4px;background:var(--line)}.next li.done:not(:last-child)::before{background:var(--blue)}
 .next i{font-style:normal;font-weight:900;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid #5a5a5a;color:var(--mute)}.next .here i{border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px #4F6FE855}.next .here small{color:#8ea3ff}.next .done i{background:#2541B2;border-color:var(--blue);color:#fff}
 .next small:empty,.next p:empty{display:none}.next b{display:block;font-weight:900;font-size:18px;line-height:32px}.next small{display:block;font-weight:800;font-size:13px;color:var(--mute)}.next .done small{color:#3DD68C}.next p{margin-top:4px;overflow-wrap:anywhere}.next .later b,.next .later p{color:#b5b5b5}
 .stop{background:none;border:2px solid var(--line);padding:12px 20px;font-weight:800}.stop:hover{border-color:#fff}</style>
-<h3 id="jh"></h3>
-<ol class="next" id="next"></ol>
+<div id="jh" class="jt" hidden><h3 class="sec">Your order journey</h3><p class="lead">From order confirmed to your doorstep.</p><p>Follow your jersey every step of the way. We'll keep this timeline updated as your order progresses.</p></div>
+<ol class="next" id="next"></ol><div id="end" class="jt" hidden style="border-top:2px solid var(--line);padding-top:4px"><h3 class="sec">The journey doesn't stop here<span class="dot">.</span></h3><p>Whether it's your first race, your next personal best or a goal that once seemed impossible, keep showing up.</p><p>Keep moving forward. Keep chasing greatness.</p><p><strong>No one should have to train alone.</strong></p><p class="slogan" style="font-size:25px;margin-top:10px">Pursuit of <span class="dot" style="font-style:normal">★</span> greatness</p></div>
 <div class="row" id="acts"><button class="go" id="main"></button><button class="go" id="share">Share my jersey</button><p class="mute" id="shn" style="flex-basis:100%;font-size:14px;margin-top:-4px">With friends and training partners, on Instagram, Snapchat, TikTok or in a message.</p><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Edit jersey</button></div></div>
 <details id="how"><summary>How it works</summary><p id="ask" style="margin-top:22px">Questions? Write to <a href="mailto:hello@cevosports.com" style="color:#fff">hello@cevosports.com</a>.</p></details>
 </section>
@@ -160,7 +160,7 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
     <span><b id="cd-d">000</b><small>d</small></span><span><b id="cd-h">00</b><small>h</small></span><span><b id="cd-m">00</b><small>m</small></span><span><b id="cd-s">00</b><small>s</small></span>
   </div>
   <button type="button" class="alt" data-cal style="font-weight:800">Add to calendar</button>
-  <div class="small"><span id="fd">Drop 001 opens 23 June 2027 · </span><span id="fj" hidden><button type="button" data-go="make" style="background:none;border:0;padding:0 0 0 0;font:inherit;color:inherit;text-decoration:underline">Design my jersey</button> · </span><a href="/privacy">Privacy</a></div>
+  <div class="small"><span id="fd">Drop 001 opens 23 June 2027 · </span><span id="fj" hidden><button type="button" data-go="make" style="background:none;border:0;padding:0 0 0 0;font:inherit;color:inherit;text-decoration:underline">Design my jersey</button> · </span><a href="/privacy">Privacy</a><span id="fc" hidden style="white-space:nowrap"> · <a href="mailto:hello@cevosports.com">Contact</a></span></div>
 </footer>
 <script>
 // Countdown: to 23 June 2027 when Drop 001 opens, then to the end of 23 July when it closes. Oslo time (CEST, UTC+2).
@@ -227,7 +227,7 @@ const TZ={NO:'Oslo',SE:'Stockholm',DK:'Copenhagen',FI:'Helsinki',IS:'Reykjavik',
 const HERE=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop();return Object.keys(TZ).find(c=>TZ[c].split(' ').includes(z))||''}catch(e){return''}})();if(!s.land)s.land=HERE;
 const names=new Intl.DisplayNames(['en'],{type:'region'}), land=c=>c==='ZZ'?'Another country':names.of(c);
 ['NO',...[...EU,'IS','CH','GB','US','CA','AU','NZ'].sort((a,b)=>land(a).localeCompare(land(b))),'ZZ'].forEach(c=>$('land').append(el('option',{value:c,textContent:land(c)})));
-const rows=()=>[...(who()?[['Member',nameRow]]:[]),...(s.order?[['Order',s.order]]:[]),['Email',mailRow],['Jersey','Club Jersey 001, '+COLOUR[s.col].toLowerCase()],['Back number',s.no||'None'],['Size',s.size],...(s.land?[['Country',land(s.land)]]:[]),...(BUYER.includes(s.status)?[['Payment status',d=>d.append(el('span',{textContent:'Paid',style:'color:#3DD68C'}))]]:[['Total price',PRICES[zone()]||'Shown before 23 June']])];
+const rows=()=>[...(who()?[['Member',nameRow]]:[]),...(s.order?[['Order number',s.order]]:[]),['Email',mailRow],['Jersey','Club Jersey 001, '+COLOUR[s.col].toLowerCase()],['Back number',s.no||'None'],['Size',s.size],...(s.land?[['Country',land(s.land)]]:[]),...(BUYER.includes(s.status)?[['Payment status',d=>d.append(el('span',{textContent:'Paid',style:'color:#3DD68C'}))]]:[['Total price',PRICES[zone()]||'Shown before 23 June']])];
 const list=(el,r)=>el.replaceChildren(...r.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;typeof b==='function'?b(d):d.textContent=b;return[t,d]}));
 function chips(box,items,key){$(box).replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(s[key]!==v)s.dirty=true;s[key]=v;draw()};return b}))}
 chips('col',Object.entries(COLOUR),'col');chips('size',Object.keys(SIZE).map(k=>[k,k]),'size');
@@ -254,9 +254,9 @@ function draw(){
   const st=club?'club':s.status, P=s.phase, open=P===2, buy=BUYER.includes(st), soft=P===1&&!club&&!buy;
   
   const thanks=st==='saved'&&!!s.mode&&!s.back;
-  const H={club:'',saved:thanks?(s.nick?'Thank you, '+s.nick+'.':'Thank you.'):'Design saved.',paid:'Order confirmed.',production:'In production.',packed:'Packed by us.',shipped:'On its way.',delivered:'Delivered.'};
+  const H={club:'',saved:thanks?(s.nick?'Thank you, '+s.nick+'.':'Thank you.'):'Design saved.',paid:'Order confirmed.',production:'In production.',packed:'Packed.',shipped:'On its way.',delivered:'Delivered.'};
   const D={saved:P===1?'This is not an order yet, and nothing is charged. '+(ORDERS?'We email you when pre-order opens.':thanks?'':'Your design is saved on this device only. Come back here on this device when pre-order opens.'):P===2?'Your design is ready to pre-order.'+(ORDERS?'':' It is saved on this device only.'):'Your design is still saved.',
-    paid:'Your payment has been confirmed, and your jersey is officially yours. We\'ll keep you updated by email as your order moves forward.',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
+    paid:'',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
   // Right after saving. The email is only mentioned when the server has saved the design and sends it.
   $('ty').hidden=!thanks;$('tm').replaceChildren(...(ORDERS&&s.key?['We have sent an email to ',el('strong',{textContent:s.email}),' with your design. Not there? Check your spam folder.']:['Your design is saved on this device only. Come back here on this device when pre-order opens.']));
   all('[data-cal]').forEach(b=>b.hidden=P!==1);all('footer [data-cal]')[0].hidden=P!==1||$('cd').hidden;
@@ -267,19 +267,25 @@ function draw(){
   $('free').replaceChildren(el('strong',{textContent:open?'You pay on the next page.':'This is not an order.'}),open?' We confirm your order by email when we have received your payment.':' Nothing is charged now. You pay when you pre-order.');
   $('dh').textContent=s.back&&soft?'Welcome back'+(who()?', '+who():'')+'.':!s.mode?'Your jersey.':H[st];
   if(s.nick&&$('dh').textContent.endsWith(s.nick+'.'))$('dh').replaceChildren($('dh').textContent.slice(0,-s.nick.length-1),el('span',{textContent:s.nick+'.',className:'dot'}));
-  $('dh').className='';if(st==='paid'&&!club&&s.mode)$('dh').replaceChildren('Order ',el('span',{textContent:'confirmed.',className:'dot'}));if(club)hero($('dh'),s.again?'Welcome back':'Welcome to the club');$('dt').textContent=D[st]||'';if(st==='paid'&&!club)$('dt').prepend(el('strong',{textContent:'Thank you for your order!',style:'display:block;font-size:22px;font-weight:900;letter-spacing:-.02em;margin-bottom:8px'}));$('after').hidden=!s.mode||club;$('how').hidden=club;$('cb').hidden=!club;$('cq').hidden=!s.id;
+  $('dh').className='';if(st==='paid'&&!club&&s.mode)$('dh').replaceChildren('Order ',el('span',{textContent:'confirmed.',className:'dot'}));if(club)hero($('dh'),s.again?'Welcome back':'Welcome to the club');$('dt').textContent=D[st]||'';if(st==='paid'&&!club)$('dt').replaceChildren(el('p',{className:'lead',textContent:"You're officially part of the journey."}),...["This is more than just a jersey. It's a reminder of what you're working towards, the miles ahead and the goals you're chasing.","Your payment is confirmed, and your jersey is officially yours. We'll keep you updated by email as your order moves through production and makes its way to you."].map(t=>el('p',{textContent:t})),el('p',{innerHTML:'<strong>Welcome to Cevosports.</strong>'}));$('after').hidden=!s.mode||club;$('how').hidden=club;$('cb').hidden=!club;$('cq').hidden=!s.id;
   // Same journey as in the email. Done steps are blue, coming steps grey.
   const now=BUYER.indexOf(st), make=[['We make your jersey','FROM 26 JULY','We email you the estimated delivery date.'],['Delivered to your door','AFTER PRODUCTION','You get a tracking link.']],
     buyStep=['Pre-order and pay',open?'OPEN NOW · UNTIL 23 JULY':'23 JUNE TO 23 JULY',(P===1&&ORDERS?'We email you when it opens. ':'')+'You see the total price, shipping included, before you pay.'];
-  const plan=club||(P===3&&!buy)?[]:buy?['Order confirmed','In production','Packed by us','On its way','Delivered'].map((h,i)=>[h,i<now?'COMPLETED':i===now?'NOW':i===now+1?'NEXT':'',i===now?['Pre-order closes on 23 July. Production begins on 26 July.',s.delivery?'Estimated delivery: '+s.delivery+'.':'Your jersey is being made.','We have your jersey and are packing it.','Your jersey is in the post.','Enjoy it.'][i]:'']):
+  const plan=club||(P===3&&!buy)?[]:buy?[
+    ['Order confirmed',"You're in. Your pre-order is confirmed, and your payment is received. Pre-orders close on 23 July. Production is scheduled to begin on 26 July.",''],
+    ['In production',"It's happening. Your jersey has entered production."+(s.delivery?' Estimated delivery: '+s.delivery+'.':''),"We'll email you when production begins and keep you updated along the way."],
+    ['Packed',"Your jersey is ready. We've packed your order and prepared it for its journey to you.",'We pack your order and prepare it for its journey to you.'],
+    ['On its way','Your jersey has left us, and your order is on its way.'+(s.track?' Follow it with the tracking link.':''),'You get the tracking information by email.'],
+    ['Delivered',"It's finally here. Time to put it on, get out there and keep chasing what's next.","Time to put it on, get out there and keep chasing what's next."]
+  ].map(([h,on,later],i)=>[h,i<now?'COMPLETED':i===now?'NOW':i===now+1?'NEXT':'',i===now?on:i>now?later:'']):
 [[s.mode?'Design saved':'Save your design',s.mode?'COMPLETED':open?'OPTIONAL':'NOW','You can change it until you pre-order.'],buyStep,...make];
   const done=!s.mode?0:buy?(now===4?5:Math.max(1,now)):1;
   $('next').replaceChildren(...plan.map(([h,w,t],i)=>{const li=el('li',{className:i<done?'done':i===done?'here':'later'}),d=el('div',{});d.append(el('b',{textContent:h}),el('small',{textContent:w}),el('p',{textContent:t}));li.append(el('i',{textContent:i+1}),d);return li}));
-  if(buy)$('e4').after($('jh'),$('next'));else $('ask').before($('next'));$('how').hidden=buy||!plan.length;
-  $('dt').after($('acts'));
-  $('jh').hidden=!buy;$('jh').textContent='Your order';$('sl').hidden=club;
+  if(buy)$('after').append($('jh'),$('live'),$('e4'),$('next'),$('end'));else $('ask').before($('next'));$('how').hidden=buy||!plan.length;
+  buy?$('dh').after($('dt')):$('after').prepend($('dt'));$('shi').after($('acts'));if(st==='shipped'){$('dt').after($('main'));$('main').style.justifySelf='start'}else $('acts').prepend($('main'));$('shi').hidden=$('jh').hidden=$('end').hidden=$('fc').hidden=$('si').hidden=!buy;$('bdg').hidden=!buy||!(s.num>0&&s.num<=100);$('sl').className=buy?'sec':'';$('sl').textContent=buy?'Your order':'Summary:';
+  $('sl').hidden=club;
   $('main').hidden=!(ORDERS&&st==='saved'&&open||st==='shipped'&&s.track);$('main').textContent=st==='shipped'?'Track my jersey':'Pre-order my jersey';$('main').classList.toggle('pre',st==='saved');
-  $('edit').hidden=club||locked();$('share').hidden=$('shn').hidden=club;$('share').className=$('main').hidden?'go':'go line';
+  $('edit').hidden=club||locked();$('share').hidden=club;$('shn').hidden=club||buy;$('share').className=$('main').hidden?'go':'go line';
   $('live').hidden=!(ORDERS&&s.key&&buy&&s.seen);$('seen').textContent=s.seen;
   if(s.joined&&!G)keep();
 }
@@ -374,9 +380,9 @@ async function picture(){
   const k=1000/1300,X=40,Y=480;x.drawImage(im,X,Y,1000,1248*k);x.textAlign='center';
   if(s.no){x.fillStyle=s.col==='away'?'#F1F0EC':'#17171A';x.font=359*k+'px Anton';x.fillText(s.no,X+645*k,Y+689*k)}
   const line=(t,y,z,col,f='900 italic ')=>{x.fillStyle=col;do x.font=f+z+'px "Inter Tight"';while(x.measureText(t).width>940&&(z-=4)>20);x.fillText(t,540,y)};
-  line('JOIN THE CLUB',340,128,'#fff');
+  const mine=BUYER.includes(s.status);line(mine?'PURSUIT OF GREATNESS':'JOIN THE CLUB',340,128,'#fff');
   const n=who().toUpperCase();if(n)line(n,1560,110,'#4F6FE8');
-  line('Drop 001 opens 23 June 2027',n?1640:1580,50,'#fff','800 ');line('cevosports.com',n?1705:1645,40,'#a3a3a3','800 ');
+  line(mine?'Club Jersey 001':s.phase===1?'Drop 001 opens 23 June 2027':s.phase===2?'Pre-order closes 23 July 2027':'Club Jersey 001',n?1640:1580,50,'#fff','800 ');line('cevosports.com',n?1705:1645,40,'#a3a3a3','800 ');
   return new Promise(f=>c.toBlob(f,'image/jpeg',.92))}
 $('share').onclick=async()=>{const b=$('share');b.disabled=true;
   try{const f=new File([await picture()],'my-cevosports-jersey.jpg',{type:'image/jpeg'});if(shot)URL.revokeObjectURL(shot.u);shot={f,u:URL.createObjectURL(f)};
