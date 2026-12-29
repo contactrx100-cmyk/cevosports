@@ -113,8 +113,9 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <style>dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:18px}dt{color:var(--mute);font-weight:800}dd{font-weight:900;overflow-wrap:anywhere}.mfix{display:flex;flex-wrap:wrap;gap:8px}.mfix input{flex:1 1 190px;background:none;border:2px solid var(--line);border-radius:0;padding:8px 10px;font-weight:800;min-height:44px}.mfix .go{padding:8px 18px;font-size:16px}.mfix .err{flex-basis:100%;font-weight:500;font-size:15px;min-height:0}
 .chg{background:none;border:0;padding:0 6px;min-height:0;font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:4px;color:var(--mute);position:relative}.chg::after{content:'';position:absolute;inset:-10px 0}.ok{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.ok input{width:24px;height:24px;flex:none;accent-color:var(--blue)}</style>
 <h2 id="dh" style="overflow-wrap:anywhere"></h2>
-<div id="cb" style="display:grid;gap:28px;max-width:520px;margin-top:20px"><div id="cq"><p id="cl" style="font-weight:900;font-size:22px;letter-spacing:-.02em">What are you pursuing?</p><div class="opt" id="pu" role="group" aria-labelledby="cl" style="margin-top:14px"></div><p id="pm" role="status" style="min-height:24px;margin-top:14px"></p></div>
-<button type="button" class="alt mute" data-go="make" style="justify-self:start">Design my jersey</button></div>
+<div id="cb" style="display:grid;gap:28px;max-width:520px;margin-top:20px"><div id="cq"><p id="cl" style="font-weight:900;font-size:22px;letter-spacing:-.02em">What are you pursuing?</p><div class="opt" id="pu" role="group" aria-labelledby="cl" style="margin-top:14px"></div>
+<form id="sf" hidden style="margin-top:24px"><label for="st" style="display:block;font-weight:900;font-size:22px;letter-spacing:-.02em">Tell us your story <span style="font-weight:500;font-size:16px;letter-spacing:0">(optional)</span></label><textarea id="st" maxlength="3000" style="display:block;width:100%;height:120px;margin:14px 0;background:none;border:2px solid var(--line);border-radius:0;color:#fff;font:inherit;padding:14px;resize:vertical"></textarea><button class="go" id="sb">Send</button></form>
+<p id="pm" role="status" style="margin-top:18px;font-weight:800"></p></div></div>
 <div id="ty" role="status" style="display:grid;gap:14px;margin-bottom:8px"><p style="font-size:19px"><strong>For joining the club and designing your jersey.</strong></p><p id="tm" style="border-left:4px solid var(--blue);padding:4px 0 4px 14px;overflow-wrap:anywhere"></p></div>
 <p class="mute" id="sl" style="font-size:16px;margin-bottom:-6px">Summary:</p>
 <dl id="sum"></dl>
@@ -159,7 +160,7 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
     <span><b id="cd-d">000</b><small>d</small></span><span><b id="cd-h">00</b><small>h</small></span><span><b id="cd-m">00</b><small>m</small></span><span><b id="cd-s">00</b><small>s</small></span>
   </div>
   <button type="button" class="alt" data-cal style="font-weight:800">Add to calendar</button>
-  <div class="small"><span id="fd">Drop 001 opens 23 June 2027 · </span><a href="/privacy">Privacy</a></div>
+  <div class="small"><span id="fd">Drop 001 opens 23 June 2027 · </span><span id="fj" hidden><button type="button" data-go="make" style="background:none;border:0;padding:0 0 0 0;font:inherit;color:inherit;text-decoration:underline">Design my jersey</button> · </span><a href="/privacy">Privacy</a></div>
 </footer>
 <script>
 // Countdown: to 23 June 2027 when Drop 001 opens, then to the end of 23 July when it closes. Oslo time (CEST, UTC+2).
@@ -231,7 +232,7 @@ const list=(el,r)=>el.replaceChildren(...r.flatMap(([a,b])=>{const t=document.cr
 function chips(box,items,key){$(box).replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(s[key]!==v)s.dirty=true;s[key]=v;draw()};return b}))}
 chips('col',Object.entries(COLOUR),'col');chips('size',Object.keys(SIZE).map(k=>[k,k]),'size');
 function draw(){
-  all('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s.step);const G=s.step==='guest'?guest:null,J=G||s;const inClub=s.step==='last'&&s.mode==='club';$('steps').hidden=!!G||s.step==='join'||inClub;$('fd').textContent=inClub?'':(s.step==='join'?(s.phase===1?'Drop 001 opens 23 June 2027':s.phase===2?'Drop 001 closes 23 July 2027':'Drop 001 is closed'):'Opens 23 June 2027 · Closes 23 July 2027')+' · ';
+  all('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s.step);const G=s.step==='guest'?guest:null,J=G||s;const inClub=s.step==='last'&&s.mode==='club';$('steps').hidden=!!G||s.step==='join'||inClub;$('fj').hidden=!inClub;$('fd').textContent=inClub?'':(s.step==='join'?(s.phase===1?'Drop 001 opens 23 June 2027':s.phase===2?'Drop 001 closes 23 July 2027':'Drop 001 is closed'):'Opens 23 June 2027 · Closes 23 July 2027')+' · ';
   const at=['join','make','last'].indexOf(s.step);all('#steps li').forEach((e,i)=>{e.className=i<at&&!(i===1&&s.mode==='club')||BUYER.includes(s.mode)?'past':i===at&&s.mode!=='club'?'now':'';i===at?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current');e.firstChild.disabled=!can(i)});
   $('wrap').classList.toggle('join',s.step==='join'||inClub);
   $('im').setAttribute('href','/img/cut-'+J.col+'-'+s.side+'.webp');
@@ -359,12 +360,12 @@ $('no-in').oninput=e=>{s.no=e.target.value.replace(/\D/g,'').slice(0,2);e.target
 $('bk').onclick=()=>{s.side='back';draw()};$('fr').onclick=()=>{s.side='front';draw()};
 $('rev').onclick=review;$('ok').onchange=()=>{$('e3').textContent='';draw()};$('res').onclick=()=>{if(s.phase!==2)return;if(!$('ok').checked){$('e3').textContent='Tick the box above first.';$('ok').focus();return}send(true)};
 // Picture for a Story, 1080 x 1920, drawn on the device. Nothing is uploaded.
-// One tap answers the question. It is stored on the member's row, the same way as from the email.
+// One tap answers the question, and opens the story field under it. Both are stored on the member's row, the same way as from the email.
+let pursuit='';const tell=async story=>{try{return!!(await post({action:'story',id:s.id,pursuit,...(story?{story}:{})})).ok}catch(e){return false}},oops='Something went wrong. Try again.';
 ['IRONMAN','Triathlon','Marathon','Running','Cycling','Gym','Other'].forEach(n=>$('pu').append(el('button',{type:'button',textContent:n,onclick:async e=>{
-  const b=e.currentTarget,bs=all('#pu button');bs.forEach(x=>{x.setAttribute('aria-pressed',x===b);x.disabled=true});$('pm').textContent='';
-  let ok=false;try{ok=!!(await post({action:'story',id:s.id,pursuit:n.toUpperCase()})).ok}catch(x){}
-  bs.forEach(x=>x.disabled=false);if(!ok)b.setAttribute('aria-pressed',false);
-  $('pm').replaceChildren(...(ok?['Saved. ',el('a',{href:'/story?id='+encodeURIComponent(s.id)+'&p='+n.toUpperCase(),textContent:'Tell us your story',style:'color:#fff'})]:['Something went wrong. Try again.']))}})));
+  const b=e.currentTarget,p=pursuit=n.toUpperCase();all('#pu button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('pm').textContent='';$('sf').hidden=false;
+  if(!await tell()&&p===pursuit){b.setAttribute('aria-pressed',false);$('sf').hidden=true;$('pm').textContent=oops}}})));
+$('sf').onsubmit=async e=>{e.preventDefault();const t=$('st').value.trim();if(!t)return $('st').focus();$('sb').disabled=true;const ok=await tell(t);$('sb').disabled=false;if(ok){$('sf').hidden=true;$('st').value=''}$('pm').textContent=ok?'Thank you for sharing your story.':oops};
 let shot=null;
 async function picture(){
   const c=el('canvas',{width:1080,height:1920}),x=c.getContext('2d'),im=new Image();im.src='/img/cut-'+s.col+'-back.webp';
