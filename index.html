@@ -108,7 +108,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <fieldset><legend>Number on the back <span style="font-weight:500">(optional)</span></legend><div class="digits"><input id="no-in" inputmode="numeric" maxlength="2" placeholder="00" autocomplete="off" aria-label="Two digits, 00 to 99" aria-describedby="no-msg"><p id="no-msg" aria-live="polite"></p></div></fieldset>
 <fieldset><legend>Size</legend><div class="opt" id="size"></div><p class="mute" id="fit" style="font-size:15px"></p><button type="button" class="alt" id="sg" style="align-self:start;justify-self:start">Material, fit and price</button></fieldset>
 <fieldset><legend>Country</legend><select id="land" aria-label="Country" autocomplete="country"><option value="">Choose country</option></select><p class="mute" style="font-size:15px">So we can show you the right price with shipping.</p></fieldset>
-<div class="row"><button class="go" id="rev">Next</button><button class="alt" data-go="club">Skip for now</button></div>
+<div class="row"><button class="go" id="rev">Next</button><button class="go line" data-go="club">Just join the club</button></div>
 </section>
 <section data-s="last" hidden>
 <style>dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:18px}dt{color:var(--mute);font-weight:800}dd{font-weight:900;overflow-wrap:anywhere}.mfix{display:flex;flex-wrap:wrap;gap:8px}.mfix input{flex:1 1 190px;background:none;border:2px solid var(--line);border-radius:0;padding:8px 10px;font-weight:800;min-height:44px}.mfix .go{padding:8px 18px;font-size:16px}.mfix .err{flex-basis:100%;font-weight:500;font-size:15px;min-height:0}
@@ -251,7 +251,7 @@ function draw(){
   
   const thanks=st==='saved'&&!!s.mode&&!s.back;
   const H={club:'You are in the club'+(who()?': '+who():'')+'.',saved:thanks?(s.nick?'Thank you, '+s.nick+'.':'Thank you.'):'Design saved.',paid:'Order confirmed.',production:'In production.',packed:'Packed by us.',shipped:'On its way.',delivered:'Delivered.'};
-  const D={club:'Want a club jersey? You can design it any time until 23 July 2027.',
+  const D={club:(s.num&&!s.again?'We have sent you an email with a link to the jersey. ':'')+(P===3?'Pre-order for the club jersey has closed.':'You can design it any time, and pre-order from 23 June to 23 July 2027.'),
     saved:P===1?'This is not an order yet, and nothing is charged. '+(ORDERS?'We email you when pre-order opens.':thanks?'':'Your design is saved on this device only. Come back here on this device when pre-order opens.'):P===2?'Your design is ready to pre-order.'+(ORDERS?'':' It is saved on this device only.'):'Your design is still saved.',
     paid:'Thank you. Your payment is received, and the jersey is yours. We email you when something happens.',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
   // Right after saving. The email is only mentioned when the server has saved the design and sends it.
