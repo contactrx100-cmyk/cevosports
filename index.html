@@ -128,8 +128,8 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <div id="savebox"><button class="go line" id="save">Save my design</button></div>
 <button class="swap" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Edit jersey</button>
 </div>
-<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p><div id="live" class="row" style="gap:4px 18px"><span class="mute"><span aria-hidden="true" style="color:#4F6FE8">●</span> Live status · updated <span id="seen"></span></span><button type="button" class="alt" id="copy">Copy my private link</button></div><p class="err" id="e4" role="alert" style="min-height:0"></p>
-<style>h3{font-weight:900;font-size:22px;letter-spacing:-.02em}
+<div id="after" style="display:grid;gap:20px"><p id="dt" role="status"></p><div id="live" class="row" style="gap:4px 18px"><span class="mute"><span aria-hidden="true" class="beat">●</span> Live status · updated <span id="seen"></span></span><button type="button" class="alt" id="copy">Copy my private link</button></div><p class="err" id="e4" role="alert" style="min-height:0"></p>
+<style>.beat{color:var(--blue);animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{opacity:.15}}h3{font-weight:900;font-size:22px;letter-spacing:-.02em}
 details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;border-top:2px solid var(--line)}details[open] summary{margin-bottom:14px}
 .next{list-style:none;padding:0;display:grid}.next li{display:grid;grid-template-columns:32px 1fr;gap:16px;padding-bottom:22px;position:relative}.next li:last-child{padding-bottom:0}
 .next li:not(:last-child)::before{content:'';position:absolute;left:14px;top:32px;bottom:0;width:4px;background:var(--line)}.next li.done:not(:last-child)::before{background:var(--blue)}
@@ -138,7 +138,7 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
 .stop{background:none;border:2px solid var(--line);padding:12px 20px;font-weight:800}.stop:hover{border-color:#fff}</style>
 <h3 id="jh"></h3>
 <ol class="next" id="next"></ol>
-<div class="row" id="acts"><button class="go" id="main"></button><button class="go" id="share">Share my jersey</button><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Edit jersey</button></div></div>
+<div class="row" id="acts"><button class="go" id="main"></button><button class="go" id="share">Share my jersey</button><p class="mute" id="shn" style="flex-basis:100%;font-size:14px;margin-top:-4px">With friends and training partners, on Instagram, Snapchat, TikTok or in a message.</p><button class="swap" id="edit" data-go="make"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M8 3L2 6.5L4 11.5L7 10.5V21H17V10.5L20 11.5L22 6.5L16 3C15 6 9 6 8 3Z"/></svg>Edit jersey</button></div></div>
 <details id="how"><summary>How it works</summary><p id="ask" style="margin-top:22px">Questions? Write to <a href="mailto:hello@cevosports.com" style="color:#fff">hello@cevosports.com</a>.</p></details>
 </section>
 </main></div>
@@ -220,14 +220,14 @@ async function newMail(t){
     s.num=Number(d.num)||0;s.id=d.id||'';s.email=t;return''
   }catch(e){return'Something went wrong. Try again.'}}
 const post=async d=>(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json();
-const nameRow=d=>{const n=document.createElement('span');n.textContent=who();n.style.color='var(--blue)';d.append(n)};
+const nameRow=d=>{const n=document.createElement('span');n.textContent=who().toUpperCase();n.style.color='var(--blue)';d.append(n)};
 const EU='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
 const zone=()=>s.land==='NO'?'NO':EU.includes(s.land)?'EU':'WORLD';
 const TZ={NO:'Oslo',SE:'Stockholm',DK:'Copenhagen',FI:'Helsinki',IS:'Reykjavik',DE:'Berlin Busingen',NL:'Amsterdam',BE:'Brussels',LU:'Luxembourg',FR:'Paris',ES:'Madrid Canary Ceuta',PT:'Lisbon Madeira Azores',IT:'Rome',AT:'Vienna',CH:'Zurich',GB:'London',IE:'Dublin',PL:'Warsaw',CZ:'Prague',SK:'Bratislava',HU:'Budapest',SI:'Ljubljana',HR:'Zagreb',RO:'Bucharest',BG:'Sofia',GR:'Athens',CY:'Nicosia',MT:'Malta',EE:'Tallinn',LV:'Riga',LT:'Vilnius',US:'New_York Chicago Denver Los_Angeles Phoenix Detroit Anchorage Honolulu',CA:'Toronto Vancouver Edmonton Winnipeg Halifax Regina St_Johns',AU:'Sydney Melbourne Brisbane Perth Adelaide Hobart Darwin',NZ:'Auckland'};
 const HERE=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop();return Object.keys(TZ).find(c=>TZ[c].split(' ').includes(z))||''}catch(e){return''}})();if(!s.land)s.land=HERE;
 const names=new Intl.DisplayNames(['en'],{type:'region'}), land=c=>c==='ZZ'?'Another country':names.of(c);
 ['NO',...[...EU,'IS','CH','GB','US','CA','AU','NZ'].sort((a,b)=>land(a).localeCompare(land(b))),'ZZ'].forEach(c=>$('land').append(el('option',{value:c,textContent:land(c)})));
-const rows=()=>[...(s.order?[['Order',s.order]]:[]),...(who()?[['Member',nameRow]]:[]),['Email',mailRow],['Jersey','Club Jersey 001, '+COLOUR[s.col].toLowerCase()],['Back number',s.no||'None'],['Size',s.size],...(s.land?[['Country',land(s.land)]]:[]),...(BUYER.includes(s.status)?[['Payment','Paid']]:[['Total price',PRICES[zone()]||'Shown before 23 June']])];
+const rows=()=>[...(who()?[['Member',nameRow]]:[]),...(s.order?[['Order',s.order]]:[]),['Email',mailRow],['Jersey','Club Jersey 001, '+COLOUR[s.col].toLowerCase()],['Back number',s.no||'None'],['Size',s.size],...(s.land?[['Country',land(s.land)]]:[]),...(BUYER.includes(s.status)?[['Payment status',d=>d.append(el('span',{textContent:'Paid',style:'color:#3DD68C'}))]]:[['Total price',PRICES[zone()]||'Shown before 23 June']])];
 const list=(el,r)=>el.replaceChildren(...r.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;typeof b==='function'?b(d):d.textContent=b;return[t,d]}));
 function chips(box,items,key){$(box).replaceChildren(...items.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(s[key]!==v)s.dirty=true;s[key]=v;draw()};return b}))}
 chips('col',Object.entries(COLOUR),'col');chips('size',Object.keys(SIZE).map(k=>[k,k]),'size');
@@ -256,7 +256,7 @@ function draw(){
   const thanks=st==='saved'&&!!s.mode&&!s.back;
   const H={club:'',saved:thanks?(s.nick?'Thank you, '+s.nick+'.':'Thank you.'):'Design saved.',paid:'Order confirmed.',production:'In production.',packed:'Packed by us.',shipped:'On its way.',delivered:'Delivered.'};
   const D={saved:P===1?'This is not an order yet, and nothing is charged. '+(ORDERS?'We email you when pre-order opens.':thanks?'':'Your design is saved on this device only. Come back here on this device when pre-order opens.'):P===2?'Your design is ready to pre-order.'+(ORDERS?'':' It is saved on this device only.'):'Your design is still saved.',
-    paid:'Thank you. Your payment is received, and the jersey is yours. We email you when something happens.',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
+    paid:'Your payment has been confirmed, and your jersey is officially yours. We\'ll keep you updated by email as your order moves forward.',production:'Your jersey is being made. '+(s.delivery?'Estimated delivery: '+s.delivery+'.':'We tell you the estimated delivery as soon as the producer has confirmed it.'),packed:'Your jersey has arrived from the producer, and we are packing it for you.',shipped:s.track?'Your jersey is in the post. Follow it with the tracking link.':'Your jersey is in the post.',delivered:'Your jersey is home. Wear it in training, wear it on race day.'};
   // Right after saving. The email is only mentioned when the server has saved the design and sends it.
   $('ty').hidden=!thanks;$('tm').replaceChildren(...(ORDERS&&s.key?['We have sent an email to ',el('strong',{textContent:s.email}),' with your design. Not there? Check your spam folder.']:['Your design is saved on this device only. Come back here on this device when pre-order opens.']));
   all('[data-cal]').forEach(b=>b.hidden=P!==1);all('footer [data-cal]')[0].hidden=P!==1||$('cd').hidden;
@@ -267,11 +267,11 @@ function draw(){
   $('free').replaceChildren(el('strong',{textContent:open?'You pay on the next page.':'This is not an order.'}),open?' We confirm your order by email when we have received your payment.':' Nothing is charged now. You pay when you pre-order.');
   $('dh').textContent=s.back&&soft?'Welcome back'+(who()?', '+who():'')+'.':!s.mode?'Your jersey.':H[st];
   if(s.nick&&$('dh').textContent.endsWith(s.nick+'.'))$('dh').replaceChildren($('dh').textContent.slice(0,-s.nick.length-1),el('span',{textContent:s.nick+'.',className:'dot'}));
-  $('dh').className='';if(club)hero($('dh'),s.again?'Welcome back':'Welcome to the club');$('dt').textContent=D[st]||'';$('after').hidden=!s.mode||club;$('how').hidden=club;$('cb').hidden=!club;$('cq').hidden=!s.id;
+  $('dh').className='';if(club)hero($('dh'),s.again?'Welcome back':'Welcome to the club');$('dt').textContent=D[st]||'';if(st==='paid'&&!club)$('dt').prepend(el('strong',{textContent:'Thank you for your order!',style:'display:block;font-size:22px;font-weight:900;letter-spacing:-.02em;margin-bottom:8px'}));$('after').hidden=!s.mode||club;$('how').hidden=club;$('cb').hidden=!club;$('cq').hidden=!s.id;
   // Same journey as in the email. Done steps are blue, coming steps grey.
   const now=BUYER.indexOf(st), make=[['We make your jersey','FROM 26 JULY','We email you the estimated delivery date.'],['Delivered to your door','AFTER PRODUCTION','You get a tracking link.']],
     buyStep=['Pre-order and pay',open?'OPEN NOW · UNTIL 23 JULY':'23 JUNE TO 23 JULY',(P===1&&ORDERS?'We email you when it opens. ':'')+'You see the total price, shipping included, before you pay.'];
-  const plan=club||(P===3&&!buy)?[]:buy?['Order confirmed','In production','Packed by us','On its way','Delivered'].map((h,i)=>[h,i<now?'COMPLETED':i===now?'NOW':i===now+1?'NEXT':'',i===now?['We order production on 26 July.',s.delivery?'Estimated delivery: '+s.delivery+'.':'Your jersey is being made.','We have your jersey and are packing it.','Your jersey is in the post.','Enjoy it.'][i]:'']):
+  const plan=club||(P===3&&!buy)?[]:buy?['Order confirmed','In production','Packed by us','On its way','Delivered'].map((h,i)=>[h,i<now?'COMPLETED':i===now?'NOW':i===now+1?'NEXT':'',i===now?['Pre-order closes on 23 July. Production begins on 26 July.',s.delivery?'Estimated delivery: '+s.delivery+'.':'Your jersey is being made.','We have your jersey and are packing it.','Your jersey is in the post.','Enjoy it.'][i]:'']):
 [[s.mode?'Design saved':'Save your design',s.mode?'COMPLETED':open?'OPTIONAL':'NOW','You can change it until you pre-order.'],buyStep,...make];
   const done=!s.mode?0:buy?(now===4?5:Math.max(1,now)):1;
   $('next').replaceChildren(...plan.map(([h,w,t],i)=>{const li=el('li',{className:i<done?'done':i===done?'here':'later'}),d=el('div',{});d.append(el('b',{textContent:h}),el('small',{textContent:w}),el('p',{textContent:t}));li.append(el('i',{textContent:i+1}),d);return li}));
@@ -279,7 +279,7 @@ function draw(){
   $('dt').after($('acts'));
   $('jh').hidden=!buy;$('jh').textContent='Your order';$('sl').hidden=club;
   $('main').hidden=!(ORDERS&&st==='saved'&&open||st==='shipped'&&s.track);$('main').textContent=st==='shipped'?'Track my jersey':'Pre-order my jersey';$('main').classList.toggle('pre',st==='saved');
-  $('edit').hidden=club||locked();$('share').hidden=club;$('share').className=$('main').hidden?'go':'go line';
+  $('edit').hidden=club||locked();$('share').hidden=$('shn').hidden=club;$('share').className=$('main').hidden?'go':'go line';
   $('live').hidden=!(ORDERS&&s.key&&buy&&s.seen);$('seen').textContent=s.seen;
   if(s.joined&&!G)keep();
 }
