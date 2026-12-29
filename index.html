@@ -106,7 +106,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}legend{font-weight:800;padding
 <p id="when"></p>
 <fieldset><legend>Colour</legend><div class="opt" id="col"></div></fieldset>
 <fieldset><legend>Number on the back <span style="font-weight:500">(optional)</span></legend><div class="digits"><input id="no-in" inputmode="numeric" maxlength="2" placeholder="00" autocomplete="off" aria-label="Two digits, 00 to 99" aria-describedby="no-msg"><p id="no-msg" aria-live="polite"></p></div></fieldset>
-<fieldset><legend>Size</legend><div class="opt" id="size"></div><p class="mute" id="fit" style="font-size:15px"></p><button type="button" class="alt" id="sg" style="align-self:start;justify-self:start">Size guide</button></fieldset>
+<fieldset><legend>Size</legend><div class="opt" id="size"></div><p class="mute" id="fit" style="font-size:15px"></p><button type="button" class="alt" id="sg" style="align-self:start;justify-self:start">Material, fit and price</button></fieldset>
 <fieldset><legend>Country</legend><select id="land" aria-label="Country" autocomplete="country"><option value="">Choose country</option></select><p class="mute" style="font-size:15px">So we can show you the right price with shipping.</p></fieldset>
 <div class="row"><button class="go" id="rev">Next</button><button class="alt" data-go="club">Skip for now</button></div>
 </section>
@@ -145,11 +145,12 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
 <p style="margin-top:16px;font-size:19px"><strong>Pre-order opens 23 June 2027</strong></p><p class="mute">Which calendar do you use?</p>
 <div style="display:grid;gap:10px;margin-top:18px"><a class="go" href="/drop001.ics" style="margin:0;text-decoration:none">Apple or Outlook</a><a class="go" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cevosports%20Drop%20001%3A%20pre-order%20opens&amp;dates=20270623/20270624&amp;details=Pre-order%20your%20club%20jersey%20at%20https%3A//cevosports.com.%20Pre-order%20closes%2023%20July%202027." target="_blank" rel="noopener" style="margin:0;text-decoration:none">Google Calendar</a></div>
 <button type="button" class="alt" id="calx" style="margin-top:14px">Close</button></dialog>
-<dialog id="guide" aria-labelledby="gh"><h2 id="gh">Size guide</h2>
-<h3>How it fits</h3><p>The club jersey has a boxy fit: wide in the body, with room to move. Pick the size you normally wear in a T-shirt.</p>
-<h3>Between two sizes?</h3><p>Take the smaller one for a closer fit, or the larger one for a loose fit.</p>
-<h3>Measure a T-shirt you like</h3><ol><li>Lay it flat on a table.</li><li>Chest: measure straight across, from armpit to armpit.</li><li>Length: measure from the top of the shoulder, by the collar, down to the hem.</li></ol>
-<p style="margin-top:18px">Exact measurements in cm come here before pre-order opens. You can change your size until you pre-order.</p>
+<dialog id="guide" aria-labelledby="gh"><h2 id="gh">About the jersey</h2>
+<h3>Made for</h3><p>Training and everyday wear.</p>
+<h3>Material</h3><p>We plan a light, matt sports fabric in polyester. It is not final before we have approved a sample.</p>
+<h3>Fit and size</h3><p>Boxy fit: wide in the body, with room to move. Take the size you normally wear in a T-shirt. Between two sizes? Go down for a closer fit, or up for a loose fit.</p>
+<h3>Price</h3><p>You see the total price, shipping included, before pre-order opens on 23 June 2027.</p>
+<p style="margin-top:18px" class="mute">Final material and measurements in cm also come here before then. You can change your size until you pre-order.</p>
 <button type="button" class="go" id="gx">Close</button></dialog>
 <footer>
   <div class="cd" id="cd" role="group" aria-labelledby="cdl">
