@@ -59,10 +59,9 @@ var id = (q.get('id') || '').replace(/[^A-Za-z0-9]/g, '');
 var pick = (q.get('p') || '').toUpperCase();
 if (P.indexOf(pick) < 0) pick = '';
 var chips = document.getElementById('chips'), k = document.getElementById('k'), err = document.getElementById('err'), go = document.getElementById('go');
-var num = '';
 
 function name(p) { return p === 'IRONMAN' ? p : p.charAt(0) + p.slice(1).toLowerCase(); }
-function label() { k.textContent = (num ? num + (pick ? ' · ' : '') : '') + (pick ? name(pick) : '') || ' '; }
+function label() { k.textContent = (pick ? name(pick) : '') || ' '; }
 function post(body) {
   return fetch(API, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); });
 }
@@ -70,7 +69,6 @@ function save(extra) {
   var b = { action: 'story', id: id, pursuit: pick };
   if (extra) b.story = extra;
   return post(b).then(function (d) {
-    if (d.ok && d.num) { num = '#' + String(d.num).padStart(3, '0'); label(); }
     return d;
   });
 }
