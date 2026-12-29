@@ -189,8 +189,8 @@ const plain=t=>t.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/�
 const banned=name=>{const words=plain(name).split(/[^a-z]+/).filter(Boolean), all1=words.join(''), two=all1.replace(/(.)\1{2,}/g,'$1$1'), one=all1.replace(/(.)\1+/g,'$1');
   return PART.some(w=>two.includes(w)||(!/(.)\1/.test(w)&&one.includes(w)))||WHOLE.some(w=>words.includes(w)||all1===w||(!/(.)\1/.test(w)&&one===w))};
 const who=()=>s.nick;
-// The nickname is the member's identity, as large as the space allows. Without a nickname the welcome line stands alone.
-const hero=(h,t)=>{h.className=who()?'hero named':'hero';h.replaceChildren(...(who()?[el('span',{className:'wl',textContent:t}),' ',el('span',{className:'nm',textContent:who()+'.',style:/[\u0300-\u036f]/.test(who().normalize('NFD'))?'margin-top:.14em':''})]:[t,el('span',{className:'dot',textContent:'.'})]));fit()};
+// The nickname is the member's identity, as large as the space allows. Without a nickname, "the club" takes that place.
+const hero=(h,t)=>{const n=who()||'the club',w=who()?t:t==='Welcome back'?'Welcome back to':'Welcome to';h.className='hero named';h.replaceChildren(el('span',{className:'wl',textContent:w}),' ',el('span',{className:'nm',textContent:n+'.',style:/[\u0300-\u036f]/.test(n.normalize('NFD'))?'margin-top:.14em':''}));fit()};
 const fit=()=>all('.hero .nm').forEach(n=>{const w=n.parentNode.clientWidth;if(!w)return;n.style.fontSize='100px';n.style.fontSize=Math.floor(Math.min(innerWidth>820?190:150,100*w/(n.offsetWidth+8)))+'px'});
 addEventListener('resize',()=>fit());document.fonts.ready.then(()=>fit());
 const problem=()=>!s.no?'':!/^\d\d$/.test(s.no)?'Two digits, from 00 to 99.':BLOCKED.includes(s.no)?s.no+' is not available. Pick another.':'';
