@@ -149,7 +149,7 @@ details summary{font-weight:900;font-size:19px;cursor:pointer;padding:12px 0;bor
 <button type="button" class="alt" id="calx" style="margin-top:14px">Close</button></dialog>
 <dialog id="guide" aria-labelledby="gh"><h2 id="gh">About the <span class="dot">jersey.</span></h2>
 <h3>Made for</h3><p>Training and everyday wear.</p>
-<h3>Material</h3><p>We plan a light, matt sports fabric in polyester. It is not final before we have approved a sample.</p>
+<h3>Material</h3><p>We are still choosing the fabric. You will see it here once we have approved a sample.</p>
 <h3>Fit and size</h3><p>Boxy fit: wide in the body, with room to move. Take the size you normally wear in a T-shirt. Between two sizes? Go down for a closer fit, or up for a loose fit.</p>
 <h3>Price</h3><p>You see the total price, shipping included, before pre-order opens on 23 June 2027.</p>
 <p style="margin-top:18px" class="mute">Final material and measurements in cm also come here before then. You can change your size until you pre-order.</p>
@@ -235,7 +235,7 @@ function draw(){
   all('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s.step);const G=s.step==='guest'?guest:null,J=G||s;const inClub=s.step==='last'&&s.mode==='club';$('steps').hidden=!!G||s.step==='join'||inClub;$('fj').hidden=!inClub;$('fw').hidden=s.step==='last'&&BUYER.includes(s.status);$('fd').textContent=inClub?'':(s.step==='join'?(s.phase===1?'Drop 001 opens 23 June 2027':s.phase===2?'Drop 001 closes 23 July 2027':'Drop 001 is closed'):'Opens 23 June 2027 · Closes 23 July 2027')+' · ';
   const at=['join','make','last'].indexOf(s.step);all('#steps li').forEach((e,i)=>{e.className=i<at&&!(i===1&&s.mode==='club')||BUYER.includes(s.mode)?'past':i===at&&s.mode!=='club'?'now':'';i===at?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current');e.firstChild.disabled=!can(i)});
   $('wrap').classList.toggle('join',s.step==='join'||inClub);
-  $('im').setAttribute('href','/img/cut-'+J.col+'-'+s.side+'.webp');
+  $('im').setAttribute('href','/img/cut-'+J.col+'-'+s.side+'.webp?v=2');
   const dark=J.col==='away', c=dark?'#F1F0EC':'#17171A', shown=J.no;
   $('n2').textContent=s.side==='back'?shown:'';
   $('n2').setAttribute('fill',c);$('n2').setAttribute('stroke',c);
